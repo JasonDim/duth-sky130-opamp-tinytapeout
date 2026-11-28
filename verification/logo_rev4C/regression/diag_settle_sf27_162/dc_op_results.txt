@@ -1,0 +1,6 @@
+C_op_of_settle_deck.log:v(eout) = 9.878176e-02
+C_op_of_settle_deck.log:v(einp) = 7.600000e-01
+C_op_of_settle_deck.log:idd = 2.662510e-03
+rev3_op_of_settle_deck.log:v(eout) = 9.878038e-02
+rev3_op_of_settle_deck.log:v(einp) = 7.600000e-01
+rev3_op_of_settle_deck.log:idd = 2.662515e-03

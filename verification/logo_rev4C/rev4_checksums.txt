@@ -1,0 +1,2 @@
+6617a711d6c15f89465c7318455287252b473e17da93feed6b135e0d63b9d707  /foss/designs/opamp_research/layout/rev4_logo/variants/C_logo90/gds/tt_um_duth_opamp.gds
+7722b74fe889283388bebb7018347cc9ec393973b4607a5b4095c5ae93175155  /foss/designs/opamp_research/layout/rev4_logo/variants/C_logo90/lef/tt_um_duth_opamp.lef

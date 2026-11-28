@@ -1,0 +1,1 @@
+2026-11-28 14:12:54 rev3/results_vslow_AB.json written 14:06:50 by the killed attempt 1 (null metrics, empty errors: kill artefact, NOT a result) renamed to results_vslow_AB_attempt1_killed_NULL_ARTEFACT.json

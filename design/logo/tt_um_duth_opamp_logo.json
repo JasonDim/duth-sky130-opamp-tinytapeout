@@ -1,0 +1,30 @@
+{
+ "cell": "tt_um_duth_opamp_logo",
+ "layer": "71/20",
+ "size_um": [
+  87.6,
+  87.6
+ ],
+ "grid_um": 0.2,
+ "wmin_um": 0.8,
+ "smin_um": 0.8,
+ "amin_um2": 2.0,
+ "polygons": 53,
+ "vertices": 3412,
+ "metal_area_um2": 2832.68,
+ "fill_fraction": 0.3691384666708367,
+ "cleanup": {
+  "islands_removed": 0,
+  "holes_filled": 0
+ },
+ "drc_selfcheck": {
+  "m4.1_width_0.30": 0,
+  "m4.2_space_0.30": 0,
+  "m4.5ab_space_0.40_(conservative,all)": 0,
+  "m4.4a_area_0.24": 0,
+  "m4.7_hole_area_0.2": 0,
+  "notch_0.30": 0,
+  "offgrid_5nm": 0
+ },
+ "text": null
+}

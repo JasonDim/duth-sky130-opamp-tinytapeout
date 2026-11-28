@@ -1,5 +1,7 @@
 # Provenance of repository files
 
+> **rev4C:** files added or changed for rev4C (GDS, LEF, wrapper and logo cells, reports, images, evidence) are listed, with their current checksums, in [`SOURCES_rev4C.md`](SOURCES_rev4C.md). For those paths, it supersedes the table below.
+
 Each file was copied from the local verified project (`opamp_research/`, path relative to it); production GDS/LEF were checksum-gated.
 
 | Repository file | Project source | SHA-256 (repository copy) |
@@ -370,27 +372,3 @@ Each file was copied from the local verified project (`opamp_research/`, path re
 | `verification/precheck/local_ttsky26d_7d2d2ef5/results.xml` | `tools/precheck_reports_rev3_production/results.xml` | `6ff74907141351c3…` |
 
 Files written for the repository (not copies): README.md, NOTICE.md, FINAL_SUBMISSION_CHECKLIST.md, docs/info.md, info.yaml (from tt_submission/info.yaml, title/description/ua[2] text updated), src/project.v, documentation/TECHNICAL_REPORT.*, documentation/PORTABILITY_CHANGES.md, documentation/SOURCES.md, */README.md, scripts/*, images/* (downscaled renderings), docs/*.jpg.
-
-
-## Publication edits (2026-11-28)
-
-Files added or changed relative to the frozen rev3 repository, for publication only. They cover the author metadata, notices, the lab logo in the README, rebuilt PDFs and the fetch script. GDS, LEF and all design sources are unchanged.
-
-| File | State | SHA-256 |
-|---|---|---|
-| `FINAL_SUBMISSION_CHECKLIST.md` | changed | `3d901025a9e3cf11…` |
-| `NOTICE.md` | changed | `7b0b8c7720c29e51…` |
-| `README.md` | changed | `e8087155738a5de5…` |
-| `design/xschem/netlists/NOTICE.md` | added | `8a1003824ee3666c…` |
-| `design/xschem/reference_995c706/NOTICE.md` | added | `c37dadfafea82a66…` |
-| `docs/info.md` | changed | `9480d8962b17ac03…` |
-| `documentation/TECHNICAL_REPORT.md` | changed | `de8358a2fb788c03…` |
-| `documentation/TECHNICAL_REPORT.pdf` | changed | `470c61405d69fa34…` |
-| `documentation/datasheet_local_build.pdf` | added | `7d3d277803feea7e…` |
-| `documentation/scripts/build_datasheet_local.sh` | added | `827e64cf35e24798…` |
-| `documentation/scripts/build_report_pdf.py` | added | `2ef93bebe3086723…` |
-| `images/branding/duth_fet_lab_logo.png` | added | `a57aa7965c9e9f4f…` |
-| `images/schematic/NOTICE.md` | added | `e915a213f2865007…` |
-| `info.yaml` | changed | `84436a71b30a889a…` |
-| `scripts/fetch_course_schematics.sh` | added | `bb05451e236b0c8e…` |
-| `src/project.v` | changed | `2c6bba09997c8c9e…` |

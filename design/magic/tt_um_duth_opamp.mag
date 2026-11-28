@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1795528855
+timestamp 1795699218
 << metal3 >>
 rect 6080 43932 18940 43960
 rect 6080 43868 6132 43932
@@ -223,6 +223,10 @@ use duth_opamp_core  Xcore
 timestamp 1795519641
 transform 1 0 12000 0 1 2400
 box -1680 100 17436 8500
+use tt_um_duth_opamp_logo  Xlogo
+timestamp 1624300979
+transform 1 0 12940 0 1 18400
+box 200 240 17720 17760
 << labels >>
 flabel metal4 s 28766 44952 28826 45152 0 FreeSans 480 90 0 0 clk
 port 0 nsew signal input

@@ -13,6 +13,7 @@ This repository holds a two-stage Miller-compensated CMOS operational amplifier,
 - **No changes to the design:** device dimensions, connectivity and compensation are exactly as in the schematic.
 
 > **Status: simulated and verified, not yet fabricated.**
+> - **Layout revision: rev4C, release candidate, pending owner approval** <!-- REV_STATUS -->. rev4C is the frozen rev3 circuit plus a floating met4 logo. rev3 remains the verified fallback. The rev3-vs-rev4C regression is in [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md).
 > - Every performance figure below comes from ngspice simulation with the shuttle PDK (sky130A `0536d02d`).
 > - The post-layout figures use the extracted R+C netlist of the final layout.
 > - No silicon measurements exist yet. A table for measured results is reserved in [Hardware testing](#hardware-testing).
@@ -25,7 +26,9 @@ This repository holds a two-stage Miller-compensated CMOS operational amplifier,
 | Core size | 95.58 × 42.00 µm (11 % of the tile) |
 | Supply | VDPWR = 1.8 V (VAPWR not used) |
 | Analog pins | 3: `ua[0]` VinP, `ua[1]` VinN, `ua[2]` Vout |
-| Production layout | rev3 (frozen): GDS SHA-256 `e01290a6…a774ff`, LEF `e0ce8320…6e631` (see [`scripts/production.sha256`](scripts/production.sha256)) |
+| Submission layout | **rev4C (release candidate, pending owner approval)** = frozen rev3 circuit + floating met4 DUTh-FET logo: GDS SHA-256 `6617a711…b9d707`, LEF `7722b74f…175155` (see [`scripts/production.sha256`](scripts/production.sha256)) |
+| Fallback layout | rev3 (frozen, fully verified): GDS `e01290a6…a774ff`, LEF `e0ce8320…6e631`; identical circuit without the logo |
+| Silicon art | DUTh-FET logo, 87.6 × 87.6 µm, met4 only, electrically floating (see [Silicon art](#silicon-art)) |
 
 **Documents:**
 - Datasheet: [`documentation/datasheet_local_build.pdf`](documentation/datasheet_local_build.pdf) (built by `tt_tool.py`; the `docs` workflow builds the same PDF as an artifact).
@@ -72,13 +75,13 @@ This repository holds a two-stage Miller-compensated CMOS operational amplifier,
 
 | Complete 1x2 Tiny Tapeout tile | Amplifier core |
 |---|---|
-| ![Wrapper](images/layout/01_wrapper_full.jpg) | ![Core](images/layout/02_core_detail.jpg) ![Placement](images/layout/03_device_placement.jpg) |
+| ![Wrapper](images/logo/C_tile_all_layers.jpg) | ![Core](images/layout/02_core_detail.jpg) ![Placement](images/layout/03_device_placement.jpg) |
 
-**3D views** (rendered from the production GDS):
+**3D views:** the tile view is rendered from the rev4C GDS. The core views are rendered from the rev3 GDS; the core is geometrically identical in both revisions.
 
 | Tile (official TT GDS viewer) | Core | MiM C1, with met4 hidden to show the via3 array |
 |---|---|---|
-| ![](images/3d/11_gds_viewer_wrapper_perspective.jpg) | ![](images/3d/02_core_perspective.jpg) | ![](images/3d/05_mim_c1_met4_hidden.jpg) |
+| ![](images/3d/14_rev4C_gds_viewer_wrapper.jpg) | ![](images/3d/02_core_perspective.jpg) | ![](images/3d/05_mim_c1_met4_hidden.jpg) |
 | **R9 and bias/startup** | **LVT input pair M1/M2** | **Front-end layers only** |
 | ![](images/3d/07_resistor_R9_bias_closeup.jpg) | ![](images/3d/08_input_pair_lvtn.jpg) | ![](images/3d/09_core_devices_only.jpg) |
 
@@ -92,6 +95,21 @@ This repository holds a two-stage Miller-compensated CMOS operational amplifier,
 - No met5 (it is reserved for the TT power grid).
 - Each device has its own tap guard ring.
 - Unused `uo_out`, `uio_out` and `uio_oe` are tied to VGND. Unused `ua[3..7]` carry no metal, as the official precheck requires.
+- DUTh-FET logo (cell `tt_um_duth_opamp_logo`) at (65.7, 93.2)–(153.3, 180.8) µm, 7.7 µm from the VGND stripe and the tile edge.
+
+## Silicon art
+
+![rev3 vs rev4C](images/logo/side_by_side_rev3_C.jpg)
+
+- **What:** the DUTh-FET laboratory logo as decorative met4 (71/20), the layer Tiny Tapeout uses for its own SKY130 logo. No met5, no devices.
+- **Electrical:** the art is floating. It is connected to nothing and couples only to VGND/substrate (66 fF). Every functional net has the same extracted capacitance as rev3.
+- **Generated:** from [`design/logo/duth_fet_logo.png`](design/logo/duth_fet_logo.png) by [`design/scripts/gen_logo.py`](design/scripts/gen_logo.py) on a 0.2 µm grid, with every feature and gap ≥ 0.8 µm (rules: 0.30/0.40 µm). The PNG regenerates the committed cell exactly.
+- **Verified:** layer-by-layer XOR against rev3 shows only the logo added; DRC, LVS, antenna and the official precheck (17/17) are clean; post-layout regression against rev3 is in [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md).
+- **After foundry fill:** the chip-level dummy fill places small met4 squares in the gaps inside the logo, which lowers its visual contrast on silicon ([image](images/logo/fill_compat_after_fill.jpg)). This is cosmetic; no fill blocker is used.
+
+| Logo close-up | 3D view |
+|---|---|
+| ![](images/logo/C_logo_closeup.jpg) | ![](images/3d/13_rev4C_logo_closeup.jpg) |
 
 ## Tiny Tapeout pinout
 
@@ -100,13 +118,15 @@ This repository holds a two-stage Miller-compensated CMOS operational amplifier,
 | `ua[0]` | **VinP** | Non-inverting input (M2 gate) |
 | `ua[1]` | **VinN** | Inverting input (M1 gate) |
 | `ua[2]` | **Vout** | Amplifier output (class-A, see the sink-current limit below) |
-| `ua[3..5]` | not used | No metal; not requested (`analog_pins: 3`) |
+| `ua[3..5]` | not used | No metal; not requested (`analog_pins: 3`). This is required: the official precheck (`analog_pin_check`) fails any `ua[n]` with n ≥ `analog_pins` that has metal or a via within 0.5 µm of its pin. |
 | VDPWR / VGND | Vdd / Vss | 1.8 V supply |
 | `ui_in`, `uio_in`, `clk`, `ena`, `rst_n` | not used | Not connected |
 | `uo_out`, `uio_out`, `uio_oe` | not used | Tied to VGND |
 
 ## Nominal performance
 Simulated at tt, 27 °C, VDD = 1.8 V, VCM = 0.9 V, CL = 5 pF, on the post-layout R+C extraction of the core (`post_rc`).
+- The core is geometrically identical in rev3 and rev4C, so the values in this section and the next apply to both.
+- At the full-wrapper level, rev3 and rev4C give identical nominal results (see [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md) §7, which also gives the status of the corner families).
 
 | Parameter | Simulated | Unit |
 |---|---|---|
@@ -214,20 +234,27 @@ These are recommendations derived from simulation; the parts have not been measu
 ## Verification status
 | Check | Result | Evidence |
 |---|---|---|
-| Magic DRC `drc(full)`: wrapper, core, 17 primitives | 0 errors | [`verification/drc/`](verification/drc) |
+| Magic DRC `drc(full)`: wrapper, core, 17 primitives | 0 errors (rev3 and rev4C, .mag; and the exported GDS read with `gds maskhints yes`, as the official precheck reads it) | [`verification/drc/`](verification/drc), [`verification/logo_rev4C/rpm1_maskhints/`](verification/logo_rev4C/rpm1_maskhints) |
 | KLayout `sky130A_mr.drc` (FEOL + BEOL + offgrid, shuttle PDK) | 0 | [`verification/drc/`](verification/drc) |
 | LVS core and wrapper vs the Xschem-derived reference (Netgen) | Circuits match uniquely; no property errors | [`verification/lvs/`](verification/lvs) |
 | LVS of the GDS read back from the production file | match uniquely | [`verification/lvs/gds_roundtrip/`](verification/lvs/gds_roundtrip) |
 | Antenna (Magic `antennacheck`, sky130A rules) | 0 violations | [`verification/antenna/`](verification/antenna) |
-| Official Tiny Tapeout precheck (local; tt-support-tools as used by `tt-gds-action@ttsky26d`) | 17 / 17 PASS | [`verification/precheck/`](verification/precheck) |
+| Official Tiny Tapeout precheck (local; tt-support-tools as used by `tt-gds-action@ttsky26d`) | 17 / 17 PASS (rev4C candidate; also rev3) | [`verification/precheck/`](verification/precheck) |
+| Logo regression vs rev3: XOR, DRC, LVS, devices, LEF, fill, antenna, extracted-netlist equivalence | Only the logo added; no new violations. C-only netlist exactly equivalent. R+C netlist numerically equivalent (max effective VGND ΔR 0.005 Ω). | [`verification/logo_rev4C/`](verification/logo_rev4C), [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md) |
+| Electrical regression rev3 vs rev4C (full-wrapper R+C) | nominal identical; corner families: see the report §7 <!-- REGRESSION_STATUS --> | [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md) |
 | Official precheck in GitHub Actions | see the `gds` workflow badge at the top <!-- CI_PRECHECK --> | [Actions](https://github.com/JasonDim/duth-sky130-opamp-tinytapeout/actions) |
 | Manufacturing density / fill | Fill is inserted by the TT chip-level flow; no project action needed | [`verification/density/MANUFACTURING_DENSITY_AUDIT.md`](verification/density/MANUFACTURING_DENSITY_AUDIT.md) |
-| Reproducibility: layout rebuilt from this repository | GDS XOR vs production: identical geometry; LVS match | [`scripts/reproduce_layout.sh`](scripts/reproduce_layout.sh) |
-| Post-layout simulation (nominal, PVT, corners, MC, envelope, startup) | complete | [`simulation/`](simulation), [`documentation/TECHNICAL_REPORT.md`](documentation/TECHNICAL_REPORT.md) |
+| Reproducibility: rev4C layout rebuilt from this repository (core, wrapper, logo from the PNG) | XOR vs the submission GDS identical on 26 layers; rebuilt LEF byte-identical; core and wrapper LVS match | [`scripts/reproduce_layout.sh`](scripts/reproduce_layout.sh), [`verification/logo_rev4C/reproduce/`](verification/logo_rev4C/reproduce) |
+| Post-layout simulation of the core (nominal, PVT, corners, MC, envelope, startup) | complete (core-level `post_rc`; the core is identical in rev3 and rev4C) | [`simulation/`](simulation), [`documentation/TECHNICAL_REPORT.md`](documentation/TECHNICAL_REPORT.md) |
 
 **Known limitations:**
 - **R9 width:** R9 uses the generic-width `res_xhigh_po` at 0.6 µm. That width is allowed by the PDK, but it is not one of the e-test-characterized widths, so the bias current spread in silicon is uncertain. Simulation covers ±30 %.
 - **Offset:** offset is dominated by random mismatch (σ ≈ 4.5 mV). The design has no trim.
+- **Magic rpm.1 when reading GDS without mask hints:**
+  - Reading the exported GDS *without* `gds maskhints yes` makes Magic regenerate a URPM around R9 that is narrower than the drawn one. It then reports rpm.1 (3 entries: R9 and its parents). This happens identically in rev3 and rev4C.
+  - With mask hints, as the official precheck reads the GDS, the result is 0.
+  - The TT shuttle CI also disables this Magic rule as a known false positive (see `tinytapeout-sky-26a` `gds.yaml` and the open issue librelane#928). That is a tool workaround, not a foundry waiver.
+  - Details: [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md) §5.
 
 ## Hardware testing
 **Setup:**
@@ -251,13 +278,14 @@ These are recommendations derived from simulation; the parts have not been measu
 ## Repository structure
 ```
 info.yaml, src/project.v, docs/info.md   Tiny Tapeout metadata, Verilog black box, datasheet source
-gds/, lef/                               production rev3 layout (byte-identical to the precheck-verified files)
+gds/, lef/                               rev4C submission layout (byte-identical to the precheck-verified candidate files)
 .github/workflows/                       official template workflows (tt-gds-action @ttsky26d)
 design/xschem/reference_995c706/         authoritative course schematics and symbols (commit 995c706)
 design/xschem/netlists/                  independent Xschem netlists, LVS reference and its derivation script
 design/magic/                            editable Magic layout: wrapper, core, 17 PDK-generated primitive cells
 design/scripts/                          primitive generation, core build, wrapper build, export, extraction, PEX
 design/def/                              official tt_analog_1x2.def and magic_init_project.tcl (unmodified)
+design/logo/                             logo PNG, generated logo GDS, generator parameters, placement
 verification/                            DRC, LVS, antenna and precheck reports; extracted LVS and PEX netlists; density audit
 simulation/                              ngspice framework (simlib.py), run scripts, JSON results, plots, switch model
 layout_views/                            core-only GDS for the online viewer (not a submission file)
@@ -269,13 +297,13 @@ FINAL_SUBMISSION_CHECKLIST.md            completed and outstanding submission it
 
 ## Reproducing the results
 **Dependencies** (not included in the repository):
-- **Tools:** Magic 8.3 (8.3.685 used), Netgen 1.5 (1.5.324), Xschem 3.4 (3.4.8RC), ngspice 47, KLayout 0.30 (CLI and Python module), Python 3.10+ with numpy and matplotlib. The [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) container provides all of them.
+- **Tools:** Magic 8.3 (8.3.685 used), Netgen 1.5 (1.5.324), Xschem 3.4 (3.4.8RC), ngspice 47, KLayout 0.30 (CLI and Python module), Python 3.10+ with numpy, matplotlib and Pillow (Pillow for the logo generator). The [IIC-OSIC-TOOLS](https://github.com/iic-jku/IIC-OSIC-TOOLS) container provides all of them.
 - **PDK:** the shuttle PDK, `pip install ciel && ciel enable --pdk-family sky130 0536d02d875c8f67dd7cca3902ac457e62f20005`, then `export PDK_ROOT=~/.ciel` (or wherever ciel installs it).
 
 **Steps:**
 ```bash
 export PDK_ROOT=/path/to/pdk_root        # contains sky130A/
-scripts/reproduce_layout.sh               # rebuild core and wrapper into build/; DRC, LVS, XOR vs production GDS
+scripts/reproduce_layout.sh               # rebuild core, wrapper and logo into build/; DRC, LVS, XOR vs production GDS
 
 # simulations (each writes simulation/results_*.json; run directories go to simulation/runs/)
 export SKY130_PDK_ROOT=/path/to/shuttle_pdk_root   # sky130A 0536d02d; falls back to PDK_ROOT if unset
@@ -312,6 +340,6 @@ python3 analyze.py && python3 analyze2.py   # plots and tables in simulation/rep
 - **PDK:** [SkyWater SKY130](https://github.com/google/skywater-pdk) via [open_pdks](https://github.com/RTimothyEdwards/open_pdks).
 - **Licence:**
   - Apache-2.0 for the original contributions of this project: the layout, scripts, simulation framework and documentation, © 2026 Pantelis Fraidakis and Iason Dimopoulos, DUTh-FET Lab (see [LICENSE](LICENSE)).
-  - **Not covered:** the DUTh IC Design Course schematics and the netlists and renderings derived from them (published with permission of their author, Pantelis Fraidakis), and the DUTh-FET Lab logo (published with the laboratory's authorization). These keep their owners' terms.
+  - **Not covered:** the DUTh IC Design Course schematics and the netlists and renderings derived from them (published with permission of their author, Pantelis Fraidakis), and the DUTh-FET Lab logo and its silicon rendering (published with the laboratory's authorization). These keep their owners' terms.
   - Tiny Tapeout and SKY130 material is Apache-2.0 upstream.
   - Details: [NOTICE.md](NOTICE.md).

@@ -1,0 +1,74 @@
+{
+ "C": {
+  "diff/tap": {
+   "design_um2": 431.5,
+   "fill_um2": 16796.2,
+   "overlap_um2": 0.0,
+   "fill_to_design_space_viol": 0,
+   "rule_um": 0.27,
+   "density_tile_pct": 47.4,
+   "max_50um_window_pct": 52.7,
+   "fill_inside_logo_bbox_um2": null
+  },
+  "poly": {
+   "design_um2": 287.7,
+   "fill_um2": 3600.7,
+   "overlap_um2": 0.0,
+   "fill_to_design_space_viol": 0,
+   "rule_um": 0.21,
+   "density_tile_pct": 10.7,
+   "max_50um_window_pct": 18.4,
+   "fill_inside_logo_bbox_um2": null
+  },
+  "li1": {
+   "design_um2": 147.0,
+   "fill_um2": 19517.0,
+   "overlap_um2": 0.0,
+   "fill_to_design_space_viol": 0,
+   "rule_um": 0.17,
+   "density_tile_pct": 54.1,
+   "max_50um_window_pct": 59.8,
+   "fill_inside_logo_bbox_um2": null
+  },
+  "met1": {
+   "design_um2": 198.1,
+   "fill_um2": 18676.8,
+   "overlap_um2": 0.0,
+   "fill_to_design_space_viol": 0,
+   "rule_um": 0.14,
+   "density_tile_pct": 51.9,
+   "max_50um_window_pct": 54.8,
+   "fill_inside_logo_bbox_um2": null
+  },
+  "met2": {
+   "design_um2": 57.0,
+   "fill_um2": 18940.2,
+   "overlap_um2": 0.0,
+   "fill_to_design_space_viol": 0,
+   "rule_um": 0.14,
+   "density_tile_pct": 52.3,
+   "max_50um_window_pct": 54.9,
+   "fill_inside_logo_bbox_um2": null
+  },
+  "met3": {
+   "design_um2": 1169.4,
+   "fill_um2": 16461.5,
+   "overlap_um2": 0.0,
+   "fill_to_design_space_viol": 0,
+   "rule_um": 0.3,
+   "density_tile_pct": 48.5,
+   "max_50um_window_pct": 59.2,
+   "fill_inside_logo_bbox_um2": null
+  },
+  "met4": {
+   "design_um2": 4733.2,
+   "fill_um2": 13217.7,
+   "overlap_um2": 0.0,
+   "fill_to_design_space_viol": 0,
+   "rule_um": 0.4,
+   "density_tile_pct": 49.4,
+   "max_50um_window_pct": 60.8,
+   "fill_inside_logo_bbox_um2": 1432.19
+  }
+ }
+}

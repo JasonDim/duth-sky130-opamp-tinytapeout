@@ -1,0 +1,2 @@
+e01290a60bfcc5db1736a61d5633ed8cefeb79e1888134c673ab9f6c47a774ff  gds/tt_um_duth_opamp.gds
+e0ce8320d2ef2b3d8365c9bf8aa9210620b123827ee68269bf7073d53986e631  lef/tt_um_duth_opamp.lef

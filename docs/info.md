@@ -17,6 +17,8 @@ This project is a fully integrated two-stage Miller-compensated CMOS operational
 
 ![Amplifier core layout](layout_core.jpg)
 
+The tile also carries the DUTh-FET laboratory logo as decorative metal-4 art. It is electrically floating and has no effect on the amplifier.
+
 **Circuit:**
 - **Input stage:** LVT NMOS differential pair (M1/M2, 4.8/0.8 µm) with a PMOS current-mirror load (M3/M4) and an NMOS tail source (M5).
 - **Output stage:** PMOS common-source amplifier (M7, 104/0.8 µm) with an NMOS current-sink load (M6).

@@ -1,0 +1,74 @@
+
+Magic 8.3 revision 685 - Compiled on Thu Oct 15 02:29:39 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=1048576]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "/foss/designs/opamp_research/layout/rev4_logo/scripts/build_wrapper_rev4_logo.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "tt_um_duth_opamp_logo".
+LOGO_BBOX 200 240 17720 17760
+Cell tt_um_duth_opamp read from current working directory
+DRC style is now "drc(full)"
+Cell duth_opamp_core read from current working directory
+Cell r2_R9 read from current working directory
+Cell r2_MS3 read from current working directory
+Cell r2_MS2 read from current working directory
+Cell r2_MN2 read from current working directory
+Cell r2_MN1 read from current working directory
+Cell r2_M6 read from current working directory
+Cell r2_M5 read from current working directory
+Cell r2_M2 read from current working directory
+Cell r2_M1 read from current working directory
+Cell r2_MP2 read from current working directory
+Cell r2_MP1 read from current working directory
+Cell r2_M7 read from current working directory
+Cell r2_M4 read from current working directory
+Cell r2_M3 read from current working directory
+Cell r2_MS1 read from current working directory
+Cell r2_C1 read from current working directory
+Cell r2_R5 read from current working directory
+Loading DRC CIF style.
+DRCFULL duth_opamp_core 0
+DRCFULL tt_um_duth_opamp_logo 0
+DRCFULL tt_um_duth_opamp 0
+DRCFULL_ALLCELLS_TOTAL=0
+   Generating output for cell tt_um_duth_opamp_logo
+   Generating output for cell r2_R9
+   Generating output for cell r2_MS3
+   Generating output for cell r2_MS2
+   Generating output for cell r2_MN2
+   Generating output for cell r2_MN1
+   Generating output for cell r2_M6
+   Generating output for cell r2_M5
+   Generating output for cell r2_M2
+   Generating output for cell r2_M1
+   Generating output for cell r2_MP2
+   Generating output for cell r2_MP1
+   Generating output for cell r2_M7
+   Generating output for cell r2_M4
+   Generating output for cell r2_M3
+   Generating output for cell r2_MS1
+   Generating output for cell r2_C1
+   Generating output for cell r2_R5
+   Generating output for cell duth_opamp_core
+   Generating output for cell tt_um_duth_opamp
+Generating LEF output /foss/designs/opamp_research/layout/rev4_logo/variants/C_logo90/lef/tt_um_duth_opamp.lef for cell tt_um_duth_opamp:
+Diagnostic:  Write LEF header for cell tt_um_duth_opamp
+Diagnostic:  Writing LEF output for cell tt_um_duth_opamp
+Diagnostic:  Scale value is 0.005000
+EXPORTED

@@ -1,9 +1,15 @@
 ---
 title: "DUTh SKY130 Two-Stage Operational Amplifier — Technical Report"
-subtitle: "Physical implementation, verification and characterization for Tiny Tapeout (tt_um_duth_opamp, layout rev3)"
+subtitle: "Physical implementation, verification and characterization for Tiny Tapeout (tt_um_duth_opamp, layout rev4C release candidate; rev3 fallback)"
 author: "Pantelis Fraidakis, Iason Dimopoulos — DUTh-FET Lab, Democritus University of Thrace (DUTh)"
-date: "2026-11-26"
+date: "2026-11-28"
 ---
+
+> **Revision note (2026-11-28).**
+> - The submission candidate is **rev4C**: the frozen rev3 circuit plus the DUTh-FET logo as electrically floating met4 art (§3.1).
+> - rev4C is a **release candidate pending owner approval**; rev3 remains the verified fallback.
+> - The amplifier core, every device, every routed net and every pin are identical in both revisions. All core-level results in §4–§8 therefore apply to both.
+> - The rev3-vs-rev4C regression is in `documentation/LOGO_REGRESSION_REPORT.md`.
 
 # Summary
 
@@ -92,23 +98,43 @@ date: "2026-11-26"
   - ua[3..7] carry no metal, as the precheck analog-pin rule requires.
 - **Layout revisions:**
   - Removing the ua[3..7] tie metal was the only change from the previous layout revision, rev2.
-  - Rev3 is frozen as production.
+  - Rev3 was frozen on 2026-11-24 and is the verified fallback.
+  - rev4C adds only the floating logo (§3.1).
 
-| Production file | SHA-256 |
-|---|---|
-| `gds/tt_um_duth_opamp.gds` | `e01290a60bfcc5db1736a61d5633ed8cefeb79e1888134c673ab9f6c47a774ff` |
-| `lef/tt_um_duth_opamp.lef` | `e0ce8320d2ef2b3d8365c9bf8aa9210620b123827ee68269bf7073d53986e631` |
+| Revision | File | SHA-256 |
+|---|---|---|
+| **rev4C** (candidate, in `gds/`, `lef/`) | `gds/tt_um_duth_opamp.gds` | `6617a711d6c15f89465c7318455287252b473e17da93feed6b135e0d63b9d707` |
+| | `lef/tt_um_duth_opamp.lef` | `7722b74fe889283388bebb7018347cc9ec393973b4607a5b4095c5ae93175155` |
+| rev3 (fallback) | `gds/tt_um_duth_opamp.gds` | `e01290a60bfcc5db1736a61d5633ed8cefeb79e1888134c673ab9f6c47a774ff` |
+| | `lef/tt_um_duth_opamp.lef` | `e0ce8320d2ef2b3d8365c9bf8aa9210620b123827ee68269bf7073d53986e631` |
 
-**Reproducibility check.**
-- `scripts/reproduce_layout.sh` rebuilds the core and the wrapper from this repository.
-- The result was compared with the production files:
-  - the rebuilt wrapper `.mag` is identical to the committed one;
-  - the core extraction is identical;
-  - a geometric XOR against the production GDS is empty on all 26 layers.
+**Reproducibility check (rev4C, 2026-11-28).**
+- `scripts/reproduce_layout.sh` rebuilds the core, the wrapper and the logo from this repository. The logo is regenerated from `design/logo/duth_fet_logo.png`.
+- The result was compared with the submission files:
+  - core DRC 0, and core LVS matches uniquely;
+  - the regenerated logo has geometry identical to the committed cell;
+  - wrapper DRC 0, and wrapper LVS matches uniquely;
+  - a geometric XOR against the submission GDS is identical on all 26 layers;
+  - the rebuilt LEF is byte-identical.
+- Log: `verification/logo_rev4C/reproduce/`.
 
-![Production rev3: complete 1x2 tile (left) and amplifier core (right)](../images/layout/01_wrapper_full.jpg){width=45%} ![](../images/layout/03_device_placement.jpg){width=53%}
+![rev4C: complete 1x2 tile with the logo (left) and amplifier core (right)](../images/logo/C_tile_all_layers.jpg){width=45%} ![](../images/layout/03_device_placement.jpg){width=53%}
 
-![3D view of the core from the production GDS](../images/3d/02_core_perspective.jpg){width=80%}
+![3D view of the core (identical in rev3 and rev4C)](../images/3d/02_core_perspective.jpg){width=80%}
+
+## 3.1 Silicon art (rev4C)
+
+**The art.**
+- The DUTh-FET laboratory logo, as met4.drawing (71/20), in cell `tt_um_duth_opamp_logo`.
+- Drawn size 87.6 × 87.6 µm, 53 polygons, 2832.7 µm². Minimum feature width and spacing are 0.8 µm (the rules are 0.30 and 0.40 µm).
+- Placed at (65.7, 93.2)–(153.3, 180.8) µm, 7.7 µm from the VGND stripe and from the tile edge, and ≥ 38 µm from all signal routing.
+
+**Electrical.**
+- The logo is electrically floating: it has no devices, no labels and no connection to anything.
+- In the extraction it couples only to VGND (66.3 fF) and between its own polygons.
+- It uses no met5 and no fill blocker.
+
+![rev3 (left) and rev4C (right)](../images/logo/side_by_side_rev3_C.jpg){width=90%}
 
 # 4. Physical verification
 
@@ -123,7 +149,24 @@ date: "2026-11-26"
 | Antenna | Magic `antennacheck`, sky130A rules | 0 violations |
 | Official TT precheck | tt-support-tools `7d2d2ef5` and `21568ef7` (current `main`, used by `tt-gds-action/precheck@ttsky26d`), shuttle PDK | 17/17 PASS (both) |
 
-**Device inventory of the production GDS (extracted):**
+**rev4C against rev3** (details in `documentation/LOGO_REGRESSION_REPORT.md`):
+
+| Check | rev4C result |
+|---|---|
+| Layer-by-layer XOR vs rev3 | only met4 71/20 added (+2832.68 µm²), equal to the logo polygons; nothing removed; 180 labels identical |
+| Magic `drc(full)`, every cell; KLayout `sky130A_mr` | 0 / 0 (identical to rev3) |
+| Core, wrapper and GDS-round-trip LVS | match uniquely; 47 devices identical |
+| Antenna | 0 |
+| Official TT precheck (`21568ef7`) | 17/17 PASS |
+| Extracted netlist, C-only | exactly equivalent (+154 logo capacitors: 53 to VGND, 101 logo↔logo) |
+| Extracted netlist, R+C | numerically equivalent: one VGND mesh element +0.59 % (extraction artefact; VGND geometry identical); max effective VGND ΔR 0.005 Ω |
+
+**Magic rpm.1 when reading GDS without mask hints.**
+- If the exported GDS is read *without* `gds maskhints yes`, Magic regenerates a URPM around R9 that is narrower than the drawn hint, and reports rpm.1. This happens identically in rev3 and rev4C.
+- The official precheck reads the GDS with mask hints and reports 0.
+- The TT shuttle CI additionally disables this Magic rule as a known false positive (open issue librelane#928). That is a tool workaround, not a foundry waiver.
+
+**Device inventory of the submission GDS (extracted; identical in rev3 and rev4C):**
 - 2 × nfet_01v8_lvt
 - 23 × nfet_01v8
 - 19 × pfet_01v8
@@ -291,6 +334,10 @@ Phase margin of a unity-gain follower vs external load (tt, 27 °C; worst PVT in
    - Its tree is identical across ttsky25a through ttsky26c.
    - The ttsky26d multiplexer is not yet published.
 5. **Simulation only.** No silicon data exists yet.
+6. **rev4C electrical regression.**
+   - Its status is tracked in `documentation/LOGO_REGRESSION_REPORT.md` §7.
+   - Until every family there is complete, the corner, startup and Monte Carlo results in this report are established for the rev3 core. They carry over to rev4C through the netlist equivalence in §4.
+7. **Logo after fill.** The chip-level dummy fill places met4 squares in the gaps of the logo. This lowers its visual contrast; it has no electrical effect.
 
 # 9. Reproduction
 
@@ -307,4 +354,4 @@ See `README.md` § "Reproducing the results". The flow needs:
 - **Engineering record:** `documentation/engineering_record/` holds the dated working documents.
   - They include the history of rev2. Rev2 failed the official analog-pin check; that was fixed in rev3.
   - They also hold earlier simulation results, later superseded (local PDK, DC-sweep ICMR, N = 200 Monte Carlo).
-  - Where the engineering record differs from this report, this report and the rev3 sections of those documents apply.
+  - Where the engineering record differs from this report, this report applies. For rev4C, `LOGO_REGRESSION_REPORT.md` and `SILICON_ART_REPORT.md` also apply.

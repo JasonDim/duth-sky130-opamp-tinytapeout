@@ -8,8 +8,8 @@ Copyright 2026 Pantelis Fraidakis and Iason Dimopoulos, DUTh-FET Lab, Democritus
 Licensed under the Apache License 2.0 (see [`LICENSE`](LICENSE)).
 
 This covers:
-- the physical design: Magic layout of the core, primitives and wrapper in `design/magic/`, and `gds/` and `lef/`;
-- all scripts: build, verification, extraction, simulation, analysis;
+- the physical design: Magic layout of the core, primitives and wrapper in `design/magic/`, and `gds/` and `lef/`, except the logo cell (part 3);
+- all scripts: build, verification, extraction, simulation, logo generator, analysis;
 - the simulation framework and results;
 - the verification reports;
 - the documentation (README, technical report, datasheet text, reports);
@@ -30,7 +30,7 @@ This covers:
 
 | Files | Terms |
 |---|---|
-| `images/branding/duth_fet_lab_logo.png` (README logo; rev3 contains no logo in its layout) | Copyright DUTh-FET Lab, Democritus University of Thrace. The logo is a mark of the laboratory; no licence to use it is granted. Published with the authorization of DUTh-FET Lab, confirmed by the project authors on 2026-11-28; not relicensed. |
+| `design/logo/duth_fet_logo.png`, `images/branding/duth_fet_lab_logo.png`; the logo cell `tt_um_duth_opamp_logo` (in `design/logo/*.gds`, `design/magic/tt_um_duth_opamp_logo.mag` and in `gds/tt_um_duth_opamp.gds`); images showing it (`images/logo/`, `images/3d/12–15_*`) | Copyright DUTh-FET Lab, Democritus University of Thrace. The logo is a mark of the laboratory; no licence to use it is granted. Published with the authorization of DUTh-FET Lab, confirmed by the project authors on 2026-11-28; not relicensed ([NOTICE](design/logo/NOTICE.md)) |
 
 ## 4. Other third-party material (Apache-2.0 upstream)
 

@@ -1,0 +1,15 @@
+labels/texts compared on all layers: 180 in rev3, identical in rev4: True
+layer   rev3_area_um2   rev4_area_um2   added_um2   removed_um2   (polygon geometry; texts excluded)
+ 71/20        1900.492       4733.172    2832.680        0.000
+logo cell layers: [(71, 20)]
+added met4 == logo polygons: True  (logo area 2832.680 um2, 952 polygons)
+logo bbox in tile: (65.700, 93.200) - (153.300, 180.800) um, 87.600 x 87.600 um, instance origin r0 *1 64.7,92
+  min distance logo -> rev3 met4    : 7.700 um; overlap area 0.000 um2
+  min distance logo -> rev3 met4.pin: 7.700 um; overlap area 0.000 um2
+  min distance logo -> rev3 met3    : 38.400 um; overlap area 0.000 um2
+  min distance logo -> rev3 met2    : 39.755 um; overlap area 0.000 um2
+  min distance logo -> rev3 met1    : 38.750 um; overlap area 0.000 um2
+  distance to tile boundary: left 65.700  right 7.700  bottom 93.200  top 44.960 um
+cells only in rev4: ['tt_um_duth_opamp_logo']  cells only in rev3: []
+top-level instances other than the logo unchanged: True
+COMPARE_RESULT=ONLY_LOGO_ADDED

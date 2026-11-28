@@ -1,0 +1,65 @@
+
+Magic 8.3 revision 685 - Compiled on Thu Oct 15 02:29:39 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=1048576]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "drc_gds.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 3.0
+Library name: tt_um_duth_opamp
+Reading "tt_um_duth_opamp_logo".
+Reading "r2_R9".
+Reading "r2_MS3".
+Reading "r2_MS2".
+Reading "r2_MN2".
+Reading "r2_MN1".
+Reading "r2_M6".
+Reading "r2_M5".
+Reading "r2_M2".
+Reading "r2_M1".
+Reading "r2_MP2".
+Reading "r2_MP1".
+Reading "r2_M7".
+Reading "r2_M4".
+Reading "r2_M3".
+Reading "r2_MS1".
+Reading "r2_C1".
+Reading "r2_R5".
+Reading "duth_opamp_core".
+Reading "tt_um_duth_opamp".
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+DRCFULL duth_opamp_core 1
+DRCFULL r2_C1 0
+DRCFULL r2_M1 0
+DRCFULL r2_M2 0
+DRCFULL r2_M3 0
+DRCFULL r2_M4 0
+DRCFULL r2_M5 0
+DRCFULL r2_M6 0
+DRCFULL r2_M7 0
+DRCFULL r2_MN1 0
+DRCFULL r2_MN2 0
+DRCFULL r2_MP1 0
+DRCFULL r2_MP2 0
+DRCFULL r2_MS1 0
+DRCFULL r2_MS2 0
+DRCFULL r2_MS3 0
+DRCFULL r2_R5 0
+DRCFULL r2_R9 1
+DRCFULL tt_um_duth_opamp_logo 0
+DRCFULL tt_um_duth_opamp 1
+DRCFULL_ALLCELLS_TOTAL=3

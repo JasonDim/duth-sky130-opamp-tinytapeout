@@ -1,0 +1,36 @@
+== (1) core: regenerate, drc(full), extract
+DRC_TOP_TOTAL=0
+No errors found.
+== (2) core LVS
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8_lvt is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8_lvt is a placeholder, treated as a black box.
+Subcircuit pins:
+Warning: Equate pins:  cell sky130_fd_pr__res_xhigh_po is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__res_xhigh_po is a placeholder, treated as a black box.
+Subcircuit pins:
+Warning: Equate pins:  cell sky130_fd_pr__cap_mim_m3_1 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__cap_mim_m3_1 is a placeholder, treated as a black box.
+Subcircuit pins:
+Netlists match uniquely.
+Subcircuit pins:
+Final result: Circuits match uniquely.
+LVS_CORE=PASS
+== (3) wrapper from tt_analog_1x2.def
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+DRC_WRAPPER_TOTAL=0
+No errors found.
+== (3b) logo: regenerate the met4 art from design/logo/duth_fet_logo.png and compare with the committed cell
+layers compared: 1; cells: 1 vs 1; same cell names: True
+XOR_RESULT=IDENTICAL_GEOMETRY
+== (4) place the logo (design/logo/placement.env), drc(full), export GDS/LEF to $BUILD/gds, $BUILD/lef
+DRCFULL_ALLCELLS_TOTAL=0
+EXPORTED
+== (5) wrapper extraction + LVS
+Final result: Circuits match uniquely.
+== (6) XOR rebuilt vs production GDS
+layers compared: 26; cells: 20 vs 20; same cell names: True
+XOR_RESULT=IDENTICAL_GEOMETRY
+== production checksums (must be unchanged)
+gds/tt_um_duth_opamp.gds: OK
+lef/tt_um_duth_opamp.lef: OK

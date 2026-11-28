@@ -1,0 +1,50 @@
+* {'kind': 'wrap_rc', 'lib': 'sf', 'temp': 27, 'vdd': 1.62, 'cl': '5p', 'path': 'none', 'tag': 'wrap_rc_sf_27_1.62_5p_pnone_rs0'}
+.lib /foss/designs/opamp_research/tools/pdk_ttsky26d/sky130A/libs.tech/combined/sky130.lib.spice sf
+.option wnflag=1
+.temp 27
+.include simulation/models/tt_um_duth_opamp_pex_rc_simshunt.spice
+.subckt dut VDD VSS INP INN OUT
+Xd NC_clk NC_ena NC_rst_n INP INN OUT NC_ua_3_ NC_ua_4_ NC_ua_5_ NC_ua_6_ NC_ua_7_ NC_ui_in_0_ NC_ui_in_1_ NC_ui_in_2_ NC_ui_in_3_ NC_ui_in_4_ NC_ui_in_5_ NC_ui_in_6_ NC_ui_in_7_ NC_uio_in_0_ NC_uio_in_1_ NC_uio_in_2_ NC_uio_in_3_ NC_uio_in_4_ NC_uio_in_5_ NC_uio_in_6_ NC_uio_in_7_ VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VDD VSS tt_um_duth_opamp_pexflat
+Rnc_0 NC_clk VSS 1e12
+Rnc_1 NC_ena VSS 1e12
+Rnc_2 NC_rst_n VSS 1e12
+Rnc_3 NC_ua_3_ VSS 1e12
+Rnc_4 NC_ua_4_ VSS 1e12
+Rnc_5 NC_ua_5_ VSS 1e12
+Rnc_6 NC_ua_6_ VSS 1e12
+Rnc_7 NC_ua_7_ VSS 1e12
+Rnc_8 NC_ui_in_0_ VSS 1e12
+Rnc_9 NC_ui_in_1_ VSS 1e12
+Rnc_10 NC_ui_in_2_ VSS 1e12
+Rnc_11 NC_ui_in_3_ VSS 1e12
+Rnc_12 NC_ui_in_4_ VSS 1e12
+Rnc_13 NC_ui_in_5_ VSS 1e12
+Rnc_14 NC_ui_in_6_ VSS 1e12
+Rnc_15 NC_ui_in_7_ VSS 1e12
+Rnc_16 NC_uio_in_0_ VSS 1e12
+Rnc_17 NC_uio_in_1_ VSS 1e12
+Rnc_18 NC_uio_in_2_ VSS 1e12
+Rnc_19 NC_uio_in_3_ VSS 1e12
+Rnc_20 NC_uio_in_4_ VSS 1e12
+Rnc_21 NC_uio_in_5_ VSS 1e12
+Rnc_22 NC_uio_in_6_ VSS 1e12
+Rnc_23 NC_uio_in_7_ VSS 1e12
+.ends dut
+VDD vdd 0 1.62
+VSS vss 0 0
+Xdut vdd vss einp einn eout dut
+VFB eout einn 0
+CL eout 0 5p
+VIN src 0 pulse(0.76 0.8600000000000001 2u 1n 1n 20u 40u)
+VRS src einp 0
+
+.control
+set num_threads=1
+op
+print v(eout)
+print v(einp)
+let idd=-i(VDD)
+print idd
+quit
+.endc
+.end

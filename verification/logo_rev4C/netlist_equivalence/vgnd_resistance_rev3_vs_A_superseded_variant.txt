@@ -1,0 +1,16 @@
+VGND resistors: 260 vs 254; device terminals on VGND: 29 vs 29
+unmatched device signatures: 0
+largest |dR| (device, terminal index): R_a -> R_b [ohm]
+  ('sky130_fd_pr__res_high_po', ('Xcore.XR5.R1', 'Xcore.XR5.R2', 'VGND'), 2): 116.770 -> 187.636  (+70.867)
+  ('sky130_fd_pr__nfet_01v8', ('VGND', 'Xcore.XMS2.G', 'ua[2]', 'VGND'), 3): 206.908 -> 213.017  (+6.109)
+  ('sky130_fd_pr__nfet_01v8', ('ua[2]', 'Xcore.XMS2.G', 'VGND', 'VGND'), 3): 240.048 -> 244.448  (+4.401)
+  ('sky130_fd_pr__nfet_01v8', ('VGND', 'Xcore.XMS2.G', 'ua[2]', 'VGND'), 3): 248.877 -> 251.862  (+2.986)
+  ('sky130_fd_pr__nfet_01v8', ('ua[2]', 'Xcore.XMS2.G', 'VGND', 'VGND'), 3): 233.830 -> 235.258  (+1.428)
+  ('sky130_fd_pr__nfet_01v8', ('VGND', 'Xcore.XMS2.G', 'ua[2]', 'VGND'), 3): 193.603 -> 194.637  (+1.033)
+  ('sky130_fd_pr__nfet_01v8', ('VGND', 'Xcore.XMS2.G', 'Xcore.XM5.D0', 'VGND'), 0): 9.730 -> 8.957  (-0.773)
+  ('sky130_fd_pr__nfet_01v8', ('VGND', 'Xcore.XMS2.G', 'Xcore.XM5.D0', 'VGND'), 0): 9.730 -> 8.957  (-0.773)
+  ('sky130_fd_pr__nfet_01v8', ('VGND', 'Xcore.XMS2.G', 'Xcore.XMS2.G', 'VGND'), 0): 9.730 -> 8.957  (-0.773)
+  ('sky130_fd_pr__nfet_01v8', ('Xcore.XM5.D0', 'Xcore.XMS2.G', 'VGND', 'VGND'), 2): 9.730 -> 8.957  (-0.773)
+  ('sky130_fd_pr__nfet_01v8', ('Xcore.XR9.R1', 'Xcore.XMS2.G', 'Xcore.XMS3.D', 'VGND'), 3): 131.442 -> 130.734  (-0.709)
+  ('sky130_fd_pr__nfet_01v8', ('Xcore.XMS3.D', 'Xcore.XMS2.G', 'Xcore.XR9.R1', 'VGND'), 3): 101.402 -> 100.702  (-0.699)
+max |dR| = 70.867 ohm, median R = 98.436 ohm

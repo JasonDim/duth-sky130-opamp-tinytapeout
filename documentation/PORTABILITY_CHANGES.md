@@ -44,3 +44,9 @@ Not copied: `run_chain.sh` (one-off local job chain with an absolute path; the r
 - In `simulation/simlib.py`, the PDK root is read from `SKY130_PDK_ROOT`, falling back to `PDK_ROOT`.
 
 **Check:** a nominal post-layout run from a scratch copy of this repository reproduced the stored `results_nominal.json` values exactly.
+
+**rev4C (logo) simulation netlist.**
+- `simulation/simlib.py` points `WRAP_RC` at `simulation/models/tt_um_duth_opamp_pex_rc_simshunt.spice`.
+- That file is the R+C wrapper extraction (`verification/extracted/tt_um_duth_opamp_pex_rc.spice`) plus 53 simulation-only 1 TΩ resistors, one from each floating logo node to VGND.
+- Without them, ngspice reports a singular DC matrix on those nodes.
+- The layout has no such connection. Changing the value to 1000 TΩ moves no metric beyond the regression thresholds (`documentation/LOGO_REGRESSION_REPORT.md`).

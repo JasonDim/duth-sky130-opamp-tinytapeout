@@ -1,69 +1,81 @@
-# Final submission checklist: tt_um_duth_opamp (rev3 — verified fallback baseline)
+# Final submission checklist: tt_um_duth_opamp (rev4C release candidate; rev3 fallback)
 
-**Status as of 2026-11-28.** rev3 is the verified fallback. The preferred candidate rev4C (rev3 + floating met4 logo) is prepared separately.
+**Status as of 2026-11-28 15:55 CET.** <!-- CHECKLIST_STATUS -->
 
-**Target shuttle (to be confirmed):** TTSKY26d.
-- tinytapeout.com/chips lists TTSKY26d and TTSKY26e as open for submission, both **closing 2026-11-30**.
-- `tt-gds-action` tags `ttsky26d` and `ttsky26e` point to the same commit (`df73a1e7`).
+**Shuttle and deadlines:**
+- Target shuttle: TTSKY26d, subject to allocation; TTSKY26e is the alternative.
+- tinytapeout.com/chips (checked 2026-11-28) lists both TTSKY26d and TTSKY26e as open, **closing 2026-11-30**. No time of day is given.
+- The owner's internal deadline is 2026-11-29.
 
 **Legend:**
 - ✅ done and verified;
-- ⏳ waiting for the owner's decision or action;
-- 🔲 can only happen on GitHub or at Tiny Tapeout.
+- ⏳ in progress, or waiting for the owner;
+- 🔲 can only happen on GitHub or at Tiny Tapeout;
+- ❌ open problem.
 
-## A. Production design (frozen)
+## P. Production acceptance of rev4C (owner's criteria)
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| P1 | No new physical verification violations | ✅ | `documentation/LOGO_REGRESSION_REPORT.md` §2, §5 |
+| P2 | Unique LVS match (core, wrapper, GDS round trip) | ✅ | `verification/logo_rev4C/lvs/` |
+| P3 | Official local precheck 17/17 | ✅ | `verification/precheck/local_ttsky26d_21568ef7_rev4C/results.md` |
+| P4 | No material electrical degradation | ⏳ | nominal identical; PVT and other families running (report §7) |
+| P5 | No new startup or stability failures | ⏳ | 1 ms ramp on paths none/A/B: identical ✅; startup waveforms (6 cases): identical ✅; dcpoint and load still queued |
+| P6 | Satisfactory regression evidence | ⏳ | report §7 |
+| P7 | Consistent documentation and manifests | ⏳ | repository repair in progress; MANIFEST regenerated last |
+| P8 | **Owner's explicit final approval** | ⏳ | not given |
+
+**Fallback.** Until P8 is given, **rev3** is the submission fallback. Its files are identical in `/foss/designs/duth-sky130-opamp-tinytapeout` (frozen) and in the archive `rev3_production_frozen_20261124_165136.tar`.
+
+## A. Submission layout
 | # | Item | Status | Evidence |
 |---|---|---|---|
-| A1 | Production GDS SHA-256 `e01290a6…a774ff`, LEF `e0ce8320…6e631`, byte-identical to the precheck input | ✅ | `scripts/production.sha256` |
-| A2 | Schematic, device sizes, compensation, power routing and analog pin connections unchanged since freeze | ✅ | LVS; rebuild XOR is identical |
-| A3 | Layout reproducible from repository sources (`scripts/reproduce_layout.sh`) | ✅ | wrapper .mag identical; GDS XOR empty on 26 layers; core and wrapper LVS match |
+| A1 | `gds/` and `lef/` byte-identical to the verified candidate files (GDS `6617a711…b9d707`, LEF `7722b74f…175155`) | ✅ | `scripts/production.sha256` |
+| A2 | Schematic, devices, compensation, power routing, pins and analog connections unchanged from rev3 | ✅ | XOR (only 71/20 added), LVS, device compare |
+| A3 | Layout reproducible from repository sources (core, wrapper, logo from the PNG) | ✅ | 2026-11-28: XOR identical on 26 layers; LEF byte-identical; `verification/logo_rev4C/reproduce/` |
+| A4 | No fill blocker; no met5 | ✅ | layer list, XOR |
 
 ## B. Tiny Tapeout requirements
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| B1 | Official `ttsky-analog-template` structure: workflows, `info.yaml` (yaml_version 6), `src/project.v`, `docs/info.md`, `gds/`, `lef/`, LICENSE | ✅ | template @ `301590bc`; workflows unmodified (`@ttsky26d`) |
-| B2 | `tiles: "1x2"`, `analog_pins: 3`, `uses_vapwr: false`, `clock_hz: 0`, `language: "Analog"` | ✅ | `info.yaml` |
-| B3 | Pinout: ua[0] VinP, ua[1] VinN, ua[2] Vout; ua[3..5] empty | ✅ | `info.yaml`, precheck analog pin check |
-| B4 | Top module starts with `tt_um_` and matches the GDS/LEF/Verilog names | ✅ | precheck |
-| B5 | Top module **unique on the shuttle** | ⏳ | `tt_um_duth_opamp` is generic. TT recommends including the GitHub username, but a rename changes the GDS cell name, so it is not done unless you approve. |
-| B6 | `author` in `info.yaml`; copyright line in `src/project.v` | ✅ | Pantelis Fraidakis, Iason Dimopoulos (DUTh-FET Lab) |
-| B7 | Official precheck (local) with tt-support-tools `7d2d2ef5` and current `main` `21568ef7` | ✅ 17/17 both | `verification/precheck/` |
-| B8 | Documentation check `tt_tool.py --check-docs` and datasheet build (`--create-pdf`, Typst 0.13.1) | ✅ (local) | run on a scratch copy; passed |
-| B9 | GitHub Actions: `gds`, `precheck`, `viewer` (Pages), `docs` | 🔲 | after publication |
-| B10 | GitHub Pages enabled ("Settings → Pages → Source: GitHub Actions") | 🔲 | required by the viewer job |
-| B11 | Tile and pin purchase, then submission on app.tinytapeout.com: 1x2 tile (2 × 70 €) + 3 analog pins (40 + 40 + 100 €) | 🔲 | owner only. **Not done.** |
+| B1 | Official `ttsky-analog-template` structure, workflows unmodified (`@ttsky26d`) | ✅ | `.github/workflows/` |
+| B2 | `tiles: "1x2"`, `analog_pins: 3`, `uses_vapwr: false`, `clock_hz: 0`, `language: "Analog"`, yaml_version 6 | ✅ | `info.yaml` |
+| B3 | Pinout ua[0] VinP, ua[1] VinN, ua[2] Vout; ua[3..5] empty | ✅ | `info.yaml`; precheck analog-pin check |
+| B4 | Unused analog pins ua[3..7] carry no metal | ✅ | Required by the precheck: `analog_pin_check` fails any ua[n] with n ≥ `analog_pins` that has metal or a via within 0.5 µm of the pin. Not changed. |
+| B5 | Unused digital outputs tied to VGND | ✅ | LVS (24 shorted-port warnings, all VGND) |
+| B6 | Top module `tt_um_duth_opamp` unique on the shuttle | ✅ (so far) | Not in the TT index of released shuttles, nor in `TinyTapeout/tinytapeout-sky-26d` (245 projects) or `-26e` (148), checked 2026-11-28 14:13 UTC. Names are first-come; final confirmation is at submission. |
+| B7 | `author` in `info.yaml`; copyright line in `src/project.v` | ✅ | Pantelis Fraidakis, Iason Dimopoulos (DUTh-FET Lab, DUTh) |
+| B8 | Documentation check and datasheet build (`tt_tool.py --check-docs`, `--create-pdf`) | ✅ | local pass (2026-11-28); `documentation/datasheet_local_build.pdf` |
+| B9 | GitHub Actions `gds` / `precheck` / `viewer` / `docs` green | ✅ rev3 (`main`); ⏳ rev4C (branch `rev4c-candidate`) | rev3: [gds run 46155693786](https://github.com/JasonDim/duth-sky130-opamp-tinytapeout/actions/runs/46155693786), CI precheck 17/17 with the CI nix Magic (DRC count 0); CI artifact GDS/LEF = production checksums; [docs run 46155693861](https://github.com/JasonDim/duth-sky130-opamp-tinytapeout/actions/runs/46155693861) |
+| B10 | GitHub Pages enabled (Source: GitHub Actions) | ✅ | https://jasondim.github.io/duth-sky130-opamp-tinytapeout/ (served from `main`) |
+| B11 | Tile and pin purchase (1x2 = 2 × 70 €; 3 analog pins = 40 + 40 + 100 €), then submission at app.tinytapeout.com | 🔲 | **owner only. Not done.** |
 
-## C. Engineering and academic deliverables
+## C. Engineering deliverables
 | # | Item | Status | Location |
 |---|---|---|---|
-| C1 | Authoritative Xschem schematics and symbols (995c706) | ✅ | `design/xschem/reference_995c706/`. **Licence: see E1.** |
-| C2 | Independent netlists, LVS reference and its derivation | ✅ | `design/xschem/netlists/` |
-| C3 | Editable Magic layout (wrapper, core, 17 primitives) and build scripts | ✅ | `design/magic/`, `design/scripts/` |
-| C4 | DRC, LVS, antenna and precheck reports; LVS and PEX netlists | ✅ | `verification/` |
-| C5 | Simulation scripts and results (nominal, PVT, R/C corners, R9/R5 sensitivity, MC N = 1000, envelope, startup) | ✅ | `simulation/` (reproduction spot-check exact) |
-| C6 | Manufacturing-density audit | ✅ | `verification/density/` |
-| C7 | Technical report (PDF + Markdown) | ✅ | `documentation/TECHNICAL_REPORT.pdf` |
-| C8 | 2D/3D layout images, schematic image, plots | ✅ | `images/` |
-| C9 | Interactive 3D viewer: tile via GitHub Pages; core via `layout_views/duth_opamp_core.gds` | 🔲 | links are filled in after publication |
+| C1 | Xschem schematics @ 995c706, byte-identical (git blob IDs verified) | ✅ | `design/xschem/reference_995c706/` (redistribution: see E3) |
+| C2 | Technical report (rev4C revision) | ⏳ | `documentation/TECHNICAL_REPORT.md`; PDF rebuilt last |
+| C3 | Logo regression report | ⏳ | `documentation/LOGO_REGRESSION_REPORT.md` (electrical families pending) |
+| C4 | Silicon art report | ✅ | `documentation/SILICON_ART_REPORT.md` |
+| C5 | Images: 2D tile and logo, 3D views | ✅ | `images/logo/`, `images/3d/12–15_*` |
+| C6 | Interactive 3D viewer: tile via the `gds` workflow (GitHub Pages, deployed from `main`); core via `layout_views/duth_opamp_core.gds` | ✅ rev3 live; rev4C after promotion | links in README |
 
 ## D. Repository hygiene
 | # | Item | Status |
 |---|---|---|
-| D1 | No PDKs, virtual environments, Node modules, browsers, simulation run directories, archives or obsolete revisions | ✅ (17 MB, 370 files) |
-| D2 | No credentials or tokens (pattern scan) | ✅ |
-| D3 | Portability edits only in copies, and documented | ✅ `documentation/PORTABILITY_CHANGES.md` |
-| D4 | Provenance of every copied file | ✅ `documentation/SOURCES.md`, `MANIFEST.sha256` |
+| D1 | No PDKs, virtual environments, tokens, run directories or archives | ⏳ re-scan before commit |
+| D2 | `MANIFEST.sha256` regenerated and verified | ⏳ last step |
+| D3 | `documentation/SOURCES.md` lists the rev4C files | ⏳ |
+| D4 | No personal data beyond the confirmed author names | ⏳ |
 
-## E. Open decisions (owner)
-1. **Course schematic licence.** The DUTh course repository has no licence file, so redistribution needs the course author's permission. Two options:
-   - with permission, keep `design/xschem/reference_995c706/` and the netlists;
-   - otherwise, publish without them and fetch them by commit hash.
-2. **Author names, GitHub owner, visibility.** These are needed for `info.yaml`, `src/project.v`, the README links, and the remote.
-3. **Shuttle:** TTSKY26d or TTSKY26e (both close 2026-11-30).
-4. **Top-module rename for uniqueness** (B5). This would mean renaming the cell, and re-running export, LVS and precheck.
-
-## F. Known technical limitations (not compliance issues)
-- **R9 width:** the generic width `res_xhigh_po` 0.6 µm is not characterized, so the bias current spread is uncertain. Measure IDD first.
-- **Load at unity gain:** keep the load ≤ 2 pF at the worst-case pin path (500 Ω / 5 pF). Use gain ≥ 2 or an isolation resistor for probing.
-- **Offset:** random σ ≈ 4.5 mV, with no trim.
-- **Precheck environment:** the CI precheck uses a nix-built Magic. Locally, Magic 8.3.685 was used.
+## E. Publication (resolved 2026-11-28)
+- Authors: Pantelis Fraidakis, Iason Dimopoulos. Affiliation: DUTh-FET Lab, Democritus University of Thrace.
+- Repository: https://github.com/JasonDim/duth-sky130-opamp-tinytapeout (public), owner `JasonDim`. Commit identity: Iason Dimopoulos (GitHub noreply).
+- Permissions:
+  - course schematics and derived files: published with permission of Pantelis Fraidakis (`Panteloukos`);
+  - DUTh-FET logo: published with the laboratory's authorization.
+  - Neither is relicensed (see `NOTICE.md`).
+- Git:
+  - `main` = rev3 (tag `rev3-fallback`);
+  - rev4C on branch `rev4c-candidate`;
+  - promotion to `main` and the final tag only after the owner's approval and green CI.

@@ -1,0 +1,61 @@
+{
+ "rev3_elements": 140,
+ "rev4C_elements": 294,
+ "rev3_logo_elements": 0,
+ "rev4C_logo_elements": 154,
+ "rev4C_non_logo_elements": 140,
+ "rev4C_logo_by_type": {
+  "C": 154
+ },
+ "logo_capacitor_targets": {
+  "LOGO": 101,
+  "VGND": 53
+ },
+ "logo_to_VGND_fF": 66.3214,
+ "logo_resistors_touch_non_logo": 0,
+ "logo_devices": 0,
+ "exact_only_rev3": 0,
+ "exact_only_rev4C": 0,
+ "wildcard_only_rev3": 0,
+ "wildcard_only_rev4C": 0,
+ "wildcard_residual_rev3": [],
+ "wildcard_residual_rev4C": [],
+ "devices_rev3": 47,
+ "devices_rev4C_non_logo": 47,
+ "devices_identical_modulo_VGND_subnode_names": true,
+ "R_netpair_groups": 0,
+ "R_netpair_max_diff": [],
+ "C_netpair_groups": 93,
+ "C_netpair_max_diff": [
+  [
+   "0.0",
+   "('uio_in[6]', 'uio_in[7]')",
+   "1.551e-17",
+   "1.551e-17"
+  ],
+  [
+   "0.0",
+   "('uio_in[5]', 'uio_in[6]')",
+   "1.551e-17",
+   "1.551e-17"
+  ],
+  [
+   "0.0",
+   "('uio_in[4]', 'uio_in[5]')",
+   "1.551e-17",
+   "1.551e-17"
+  ],
+  [
+   "0.0",
+   "('uio_in[3]', 'uio_in[4]')",
+   "1.551e-17",
+   "1.551e-17"
+  ],
+  [
+   "0.0",
+   "('uio_in[2]', 'uio_in[3]')",
+   "1.551e-17",
+   "1.551e-17"
+  ]
+ ]
+}

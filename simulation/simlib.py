@@ -34,7 +34,7 @@ def _materialize_rlib():
 RAW_PRE = f"{REPO}/design/xschem/netlists/opamp_for_symbol.spice"
 PRE_EQ = f"{REPO}/design/xschem/netlists/duth_opamp_core_lvs.spice"
 CORE_RC = f"{REPO}/verification/extracted/duth_opamp_core_pex_rc.spice"
-WRAP_RC = f"{REPO}/verification/extracted/tt_um_duth_opamp_pex_rc.spice"
+WRAP_RC = f"{REPO}/simulation/models/tt_um_duth_opamp_pex_rc_simshunt.spice"   # wrapper PEX + simulation-only 1 Tohm shunts on the 53 floating logo nodes (see documentation/PORTABILITY_CHANGES.md)
 ASW = f"{REPO}/simulation/models/tt_asw_3v3_pex_rc.spice"
 WRAP_PWR = os.environ.get("WRAP_PWR", "")  # scratch what-if (not production)
 ASW_RON_MAX, ASW_C = 72.0, 0.32e-12      # measured on the extracted switch (tt, 27C)
