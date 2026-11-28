@@ -1,0 +1,89 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795517876
+<< pwell >>
+rect -276 -659 276 659
+<< nmoslvt >>
+rect -80 -511 80 449
+<< ndiff >>
+rect -138 437 -80 449
+rect -138 -499 -126 437
+rect -92 -499 -80 437
+rect -138 -511 -80 -499
+rect 80 437 138 449
+rect 80 -499 92 437
+rect 126 -499 138 437
+rect 80 -511 138 -499
+<< ndiffc >>
+rect -126 -499 -92 437
+rect 92 -499 126 437
+<< psubdiff >>
+rect -240 589 -144 623
+rect 144 589 240 623
+rect -240 527 -206 589
+rect 206 527 240 589
+rect -240 -589 -206 -527
+rect 206 -589 240 -527
+rect -240 -623 -144 -589
+rect 144 -623 240 -589
+<< psubdiffcont >>
+rect -144 589 144 623
+rect -240 -527 -206 527
+rect 206 -527 240 527
+rect -144 -623 144 -589
+<< poly >>
+rect -80 521 80 537
+rect -80 487 -64 521
+rect 64 487 80 521
+rect -80 449 80 487
+rect -80 -537 80 -511
+<< polycont >>
+rect -64 487 64 521
+<< locali >>
+rect -240 589 -144 623
+rect 144 589 240 623
+rect -240 527 -206 589
+rect 206 527 240 589
+rect -109 487 -64 521
+rect 64 487 109 521
+rect -126 437 -92 453
+rect -126 -515 -92 -499
+rect 92 437 126 453
+rect 92 -515 126 -499
+rect -240 -589 -206 -527
+rect 206 -589 240 -527
+rect -240 -623 -144 -589
+rect 144 -623 240 -589
+<< viali >>
+rect -64 487 64 521
+rect -126 -499 -92 437
+rect 92 -499 126 437
+<< metal1 >>
+rect -76 521 76 527
+rect -109 487 -64 521
+rect 64 487 109 521
+rect -76 481 76 487
+rect -132 437 -86 449
+rect -132 -499 -126 437
+rect -92 -499 -86 437
+rect -132 -511 -86 -499
+rect 86 437 132 449
+rect 86 -499 92 437
+rect 126 -499 132 437
+rect 86 -511 132 -499
+<< labels >>
+rlabel psubdiffcont 0 -606 0 -606 0 B
+port 1 nsew
+rlabel ndiffc -109 -31 -109 -31 0 D
+port 2 nsew
+rlabel ndiffc 109 -31 109 -31 0 S
+port 3 nsew
+rlabel polycont 0 504 0 504 0 G
+port 4 nsew
+<< properties >>
+string FIXED_BBOX -223 -606 223 606
+string gencell sky130_fd_pr__nfet_01v8_lvt
+string library sky130
+string parameters w 4.8 l 0.8 m 1 nf 1 diffcov 100 polycov 100 guard 1 glc 1 grc 1 gtc 1 gbc 1 tbcov 100 rlcov 100 topc 1 botc 0 poverlap 0 doverlap 1 lmin 0.15 wmin 0.42 class mosfet compatible {sky130_fd_pr__nfet_01v8 sky130_fd_pr__nfet_01v8_lvt  sky130_fd_bs_flash__special_sonosfet_star  sky130_fd_pr__nfet_g5v0d10v5 sky130_fd_pr__nfet_05v0_nvt  sky130_fd_pr__nfet_03v3_nvt} full_metal 1 conn_gates 1 viasrc 100 viadrn 100 viagate 100 viagb 0 viagr 0 viagl 0 viagt 0 doports 1
+<< end >>

@@ -1,0 +1,14 @@
+* calibration
+.lib /foss/designs/opamp_research/simulation/final_995c706/rlib/res_sensitivity.lib.spice ff_r9x130_r5x100
+V9 b 0 0.1
+XR9 b 0 0 sky130_fd_pr__res_xhigh_po W=0.6 L=1.45 mult=1
+V5 a 0 0.1
+XR5 a 0 0 sky130_fd_pr__res_high_po W=1 L=1 mult=1
+.control
+op
+let r9=0.1/(-i(V9))
+let r5=0.1/(-i(V5))
+print r9 r5
+quit
+.endc
+.end

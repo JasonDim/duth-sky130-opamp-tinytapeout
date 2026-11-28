@@ -1,0 +1,2734 @@
+* SIMULATION-ONLY resistor-sensitivity library built on the ttsky26d shuttle PDK (0536d02d); the PDK is not modified.
+* Section <fet>_r9x<K9>_r5x<K5> = PDK section <fet> with continuous/parameters_res_nom.spice replaced by a scaled copy:
+* K9/100 scales sw_sky130_fd_pr__res_xhigh_po_rs (R9 body); K5/100 scales sw_sky130_fd_pr__res_high_po_rs and sw_poly_head_res (R5 body+heads).
+* Actual R9/R5 values per section: calibration.json.
+.lib tt_r9x70_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x70_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x70_r5x70
+
+.lib tt_r9x70_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x70_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x70_r5x100
+
+.lib tt_r9x70_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x70_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x70_r5x130
+
+.lib tt_r9x80_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x80_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x80_r5x70
+
+.lib tt_r9x80_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x80_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x80_r5x100
+
+.lib tt_r9x80_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x80_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x80_r5x130
+
+.lib tt_r9x90_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x90_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x90_r5x70
+
+.lib tt_r9x90_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x90_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x90_r5x100
+
+.lib tt_r9x90_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x90_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x90_r5x130
+
+.lib tt_r9x100_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x100_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x100_r5x70
+
+.lib tt_r9x100_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x100_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x100_r5x100
+
+.lib tt_r9x100_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x100_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x100_r5x130
+
+.lib tt_r9x110_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x110_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x110_r5x70
+
+.lib tt_r9x110_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x110_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x110_r5x100
+
+.lib tt_r9x110_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x110_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x110_r5x130
+
+.lib tt_r9x120_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x120_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x120_r5x70
+
+.lib tt_r9x120_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x120_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x120_r5x100
+
+.lib tt_r9x120_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x120_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x120_r5x130
+
+.lib tt_r9x130_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x130_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x130_r5x70
+
+.lib tt_r9x130_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x130_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x130_r5x100
+
+.lib tt_r9x130_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_tt.spice
+.include @RLIB@/params_res_tt_r9x130_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/tt/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl tt_r9x130_r5x130
+
+.lib ss_r9x70_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x70_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x70_r5x70
+
+.lib ss_r9x70_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x70_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x70_r5x100
+
+.lib ss_r9x70_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x70_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x70_r5x130
+
+.lib ss_r9x80_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x80_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x80_r5x70
+
+.lib ss_r9x80_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x80_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x80_r5x100
+
+.lib ss_r9x80_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x80_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x80_r5x130
+
+.lib ss_r9x90_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x90_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x90_r5x70
+
+.lib ss_r9x90_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x90_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x90_r5x100
+
+.lib ss_r9x90_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x90_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x90_r5x130
+
+.lib ss_r9x100_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x100_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x100_r5x70
+
+.lib ss_r9x100_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x100_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x100_r5x100
+
+.lib ss_r9x100_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x100_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x100_r5x130
+
+.lib ss_r9x110_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x110_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x110_r5x70
+
+.lib ss_r9x110_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x110_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x110_r5x100
+
+.lib ss_r9x110_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x110_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x110_r5x130
+
+.lib ss_r9x120_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x120_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x120_r5x70
+
+.lib ss_r9x120_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x120_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x120_r5x100
+
+.lib ss_r9x120_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x120_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x120_r5x130
+
+.lib ss_r9x130_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x130_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x130_r5x70
+
+.lib ss_r9x130_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x130_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x130_r5x100
+
+.lib ss_r9x130_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ss.spice
+.include @RLIB@/params_res_ss_r9x130_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ss/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ss_r9x130_r5x130
+
+.lib ff_r9x70_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x70_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x70_r5x70
+
+.lib ff_r9x70_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x70_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x70_r5x100
+
+.lib ff_r9x70_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x70_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x70_r5x130
+
+.lib ff_r9x80_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x80_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x80_r5x70
+
+.lib ff_r9x80_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x80_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x80_r5x100
+
+.lib ff_r9x80_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x80_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x80_r5x130
+
+.lib ff_r9x90_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x90_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x90_r5x70
+
+.lib ff_r9x90_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x90_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x90_r5x100
+
+.lib ff_r9x90_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x90_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x90_r5x130
+
+.lib ff_r9x100_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x100_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x100_r5x70
+
+.lib ff_r9x100_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x100_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x100_r5x100
+
+.lib ff_r9x100_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x100_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x100_r5x130
+
+.lib ff_r9x110_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x110_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x110_r5x70
+
+.lib ff_r9x110_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x110_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x110_r5x100
+
+.lib ff_r9x110_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x110_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x110_r5x130
+
+.lib ff_r9x120_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x120_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x120_r5x70
+
+.lib ff_r9x120_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x120_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x120_r5x100
+
+.lib ff_r9x120_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x120_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x120_r5x130
+
+.lib ff_r9x130_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x130_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x130_r5x70
+
+.lib ff_r9x130_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x130_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x130_r5x100
+
+.lib ff_r9x130_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_ff.spice
+.include @RLIB@/params_res_ff_r9x130_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/ff/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl ff_r9x130_r5x130
+
+.lib sf_r9x70_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x70_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x70_r5x70
+
+.lib sf_r9x70_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x70_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x70_r5x100
+
+.lib sf_r9x70_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x70_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x70_r5x130
+
+.lib sf_r9x80_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x80_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x80_r5x70
+
+.lib sf_r9x80_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x80_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x80_r5x100
+
+.lib sf_r9x80_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x80_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x80_r5x130
+
+.lib sf_r9x90_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x90_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x90_r5x70
+
+.lib sf_r9x90_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x90_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x90_r5x100
+
+.lib sf_r9x90_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x90_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x90_r5x130
+
+.lib sf_r9x100_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x100_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x100_r5x70
+
+.lib sf_r9x100_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x100_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x100_r5x100
+
+.lib sf_r9x100_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x100_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x100_r5x130
+
+.lib sf_r9x110_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x110_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x110_r5x70
+
+.lib sf_r9x110_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x110_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x110_r5x100
+
+.lib sf_r9x110_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x110_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x110_r5x130
+
+.lib sf_r9x120_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x120_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x120_r5x70
+
+.lib sf_r9x120_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x120_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x120_r5x100
+
+.lib sf_r9x120_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x120_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x120_r5x130
+
+.lib sf_r9x130_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x130_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x130_r5x70
+
+.lib sf_r9x130_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x130_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x130_r5x100
+
+.lib sf_r9x130_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_sf.spice
+.include @RLIB@/params_res_sf_r9x130_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/sf/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl sf_r9x130_r5x130
+
+.lib fs_r9x70_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x70_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x70_r5x70
+
+.lib fs_r9x70_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x70_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x70_r5x100
+
+.lib fs_r9x70_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x70_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x70_r5x130
+
+.lib fs_r9x80_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x80_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x80_r5x70
+
+.lib fs_r9x80_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x80_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x80_r5x100
+
+.lib fs_r9x80_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x80_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x80_r5x130
+
+.lib fs_r9x90_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x90_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x90_r5x70
+
+.lib fs_r9x90_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x90_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x90_r5x100
+
+.lib fs_r9x90_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x90_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x90_r5x130
+
+.lib fs_r9x100_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x100_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x100_r5x70
+
+.lib fs_r9x100_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x100_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x100_r5x100
+
+.lib fs_r9x100_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x100_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x100_r5x130
+
+.lib fs_r9x110_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x110_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x110_r5x70
+
+.lib fs_r9x110_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x110_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x110_r5x100
+
+.lib fs_r9x110_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x110_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x110_r5x130
+
+.lib fs_r9x120_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x120_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x120_r5x70
+
+.lib fs_r9x120_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x120_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x120_r5x100
+
+.lib fs_r9x120_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x120_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x120_r5x130
+
+.lib fs_r9x130_r5x70
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x130_r5x70.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x130_r5x70
+
+.lib fs_r9x130_r5x100
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x130_r5x100.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x130_r5x100
+
+.lib fs_r9x130_r5x130
+.param MC_MM_SWITCH=0
+.param MC_PR_SWITCH=0
+.param corner_factor=1
+.param process_mc_factor=1
+.param mismatch_factor=1
+
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_fet_fs.spice
+.include @RLIB@/params_res_fs_r9x130_r5x130.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/parameters_cap_nom.spice
+
+* Include the model files
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_global.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_fet.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_bjt.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_diodes.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_resistors.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/continuous/models_capacitors.spice
+
+* Legacy discrete models (RF, vpp caps, SONOS, and SRAM)
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/corners/fs/specialized_cells.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical.spice
+.include @PDK_ROOT@/sky130A/libs.tech/combined/rescap/res_typical__cap_typical__lin.spice
+.endl fs_r9x130_r5x130
+

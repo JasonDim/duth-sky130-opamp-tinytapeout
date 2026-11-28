@@ -1,0 +1,20 @@
+.DS_Store
+.idea
+.vscode
+*.vcd
+runs
+tt_submission
+src/user_config.tcl
+test/sim_build
+test/__pycache__/
+test/results.xml
+test/gate_level_netlist.v
+
+# local reproduction / simulation outputs (not part of the submission)
+build/
+simulation/runs/
+simulation/dut_pre.spice
+simulation/dut_pre_eq.spice
+simulation/mc/
+__pycache__/
+*.pyc

@@ -1,0 +1,138 @@
+
+Magic 8.3 revision 685 - Compiled on Thu Oct 15 02:29:39 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=1048576]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "ex.tcl" from command line.
+Cell tt_um_duth_opamp read from path /foss/designs/opamp_research/tt_submission/mag
+Cell duth_opamp_core read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_R9 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_R5 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_MS3 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_MS2 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_MS1 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_MP2 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_MP1 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_MN2 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_MN1 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_M7 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_M6 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_M5 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_M4 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_M3 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_M2 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_M1 read from path /foss/designs/opamp_research/tt_submission/mag
+Cell r2_C1 read from path /foss/designs/opamp_research/tt_submission/mag
+Extracting r2_R9 into /foss/designs/opamp_research/tt_submission/mag/r2_R9.ext:
+Processing r2_R9
+Extracting r2_R5 into /foss/designs/opamp_research/tt_submission/mag/r2_R5.ext:
+Processing r2_R5
+Extracting r2_MS3 into /foss/designs/opamp_research/tt_submission/mag/r2_MS3.ext:
+Processing r2_MS3
+Extracting r2_MS2 into /foss/designs/opamp_research/tt_submission/mag/r2_MS2.ext:
+Processing r2_MS2
+Extracting r2_MS1 into /foss/designs/opamp_research/tt_submission/mag/r2_MS1.ext:
+Processing r2_MS1
+Extracting r2_MP2 into /foss/designs/opamp_research/tt_submission/mag/r2_MP2.ext:
+Processing r2_MP2
+Extracting r2_MP1 into /foss/designs/opamp_research/tt_submission/mag/r2_MP1.ext:
+Processing r2_MP1
+Extracting r2_MN2 into /foss/designs/opamp_research/tt_submission/mag/r2_MN2.ext:
+Processing r2_MN2
+Extracting r2_MN1 into /foss/designs/opamp_research/tt_submission/mag/r2_MN1.ext:
+Processing r2_MN1
+Extracting r2_M7 into /foss/designs/opamp_research/tt_submission/mag/r2_M7.ext:
+Processing r2_M7
+Extracting r2_M6 into /foss/designs/opamp_research/tt_submission/mag/r2_M6.ext:
+Processing r2_M6
+Extracting r2_M5 into /foss/designs/opamp_research/tt_submission/mag/r2_M5.ext:
+Processing r2_M5
+Extracting r2_M4 into /foss/designs/opamp_research/tt_submission/mag/r2_M4.ext:
+Processing r2_M4
+Extracting r2_M3 into /foss/designs/opamp_research/tt_submission/mag/r2_M3.ext:
+Processing r2_M3
+Extracting r2_M2 into /foss/designs/opamp_research/tt_submission/mag/r2_M2.ext:
+Processing r2_M2
+Extracting r2_M1 into /foss/designs/opamp_research/tt_submission/mag/r2_M1.ext:
+Processing r2_M1
+Extracting r2_C1 into /foss/designs/opamp_research/tt_submission/mag/r2_C1.ext:
+Processing r2_C1
+Extracting duth_opamp_core into /foss/designs/opamp_research/tt_submission/mag/duth_opamp_core.ext:
+Processing duth_opamp_core
+Extracting tt_um_duth_opamp into /foss/designs/opamp_research/tt_submission/mag/tt_um_duth_opamp.ext:
+Processing tt_um_duth_opamp
+Warning:  Ports "VGND" and "uo_out[7]" are electrically shorted.
+Warning:  Ports "VGND" and "uo_out[6]" are electrically shorted.
+Warning:  Ports "VGND" and "uo_out[5]" are electrically shorted.
+Warning:  Ports "VGND" and "uo_out[4]" are electrically shorted.
+Warning:  Ports "VGND" and "uo_out[3]" are electrically shorted.
+Warning:  Ports "VGND" and "uo_out[2]" are electrically shorted.
+Warning:  Ports "VGND" and "uo_out[1]" are electrically shorted.
+Warning:  Ports "VGND" and "uo_out[0]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[7]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[6]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[5]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[4]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[3]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[2]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[1]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_out[0]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[7]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[6]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[5]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[4]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[3]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[2]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[1]" are electrically shorted.
+Warning:  Ports "VGND" and "uio_oe[0]" are electrically shorted.
+exttospice finished.
+Extracting r2_R9 into /foss/designs/opamp_research/tt_submission/mag/r2_R9.ext:
+Processing r2_R9
+Extracting r2_MS3 into /foss/designs/opamp_research/tt_submission/mag/r2_MS3.ext:
+Processing r2_MS3
+Extracting r2_MS2 into /foss/designs/opamp_research/tt_submission/mag/r2_MS2.ext:
+Processing r2_MS2
+Extracting r2_MN2 into /foss/designs/opamp_research/tt_submission/mag/r2_MN2.ext:
+Processing r2_MN2
+Extracting r2_MN1 into /foss/designs/opamp_research/tt_submission/mag/r2_MN1.ext:
+Processing r2_MN1
+Extracting r2_M6 into /foss/designs/opamp_research/tt_submission/mag/r2_M6.ext:
+Processing r2_M6
+Extracting r2_M5 into /foss/designs/opamp_research/tt_submission/mag/r2_M5.ext:
+Processing r2_M5
+Extracting r2_M2 into /foss/designs/opamp_research/tt_submission/mag/r2_M2.ext:
+Processing r2_M2
+Extracting r2_M1 into /foss/designs/opamp_research/tt_submission/mag/r2_M1.ext:
+Processing r2_M1
+Extracting r2_MP2 into /foss/designs/opamp_research/tt_submission/mag/r2_MP2.ext:
+Processing r2_MP2
+Extracting r2_MP1 into /foss/designs/opamp_research/tt_submission/mag/r2_MP1.ext:
+Processing r2_MP1
+Extracting r2_M7 into /foss/designs/opamp_research/tt_submission/mag/r2_M7.ext:
+Processing r2_M7
+Extracting r2_M4 into /foss/designs/opamp_research/tt_submission/mag/r2_M4.ext:
+Processing r2_M4
+Extracting r2_M3 into /foss/designs/opamp_research/tt_submission/mag/r2_M3.ext:
+Processing r2_M3
+Extracting r2_MS1 into /foss/designs/opamp_research/tt_submission/mag/r2_MS1.ext:
+Processing r2_MS1
+Extracting r2_C1 into /foss/designs/opamp_research/tt_submission/mag/r2_C1.ext:
+Processing r2_C1
+Extracting r2_R5 into /foss/designs/opamp_research/tt_submission/mag/r2_R5.ext:
+Processing r2_R5
+Extracting duth_opamp_core into /foss/designs/opamp_research/tt_submission/mag/duth_opamp_core.ext:
+Processing duth_opamp_core
+exttospice finished.

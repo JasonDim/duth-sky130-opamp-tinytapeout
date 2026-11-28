@@ -1,0 +1,239 @@
+** sch_path: /foss/designs/opamp_research/xschem/reference_995c706/opamp.sch
+**.subckt opamp
+XM1 net2 VinN net1 0 sky130_fd_pr__nfet_01v8_lvt L=0.8 W=4.8 nf=1 ad=1.392 as=1.392 pd=10.18 ps=10.18 nrd=0.0604166666666667
++ nrs=0.0604166666666667 sa=0 sb=0 sd=0 mult=1
+XM3 net2 net2 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=11.2 nf=1 ad=3.248 as=3.248 pd=22.98 ps=22.98 nrd=0.0258928571428571
++ nrs=0.0258928571428571 sa=0 sb=0 sd=0 mult=1
+XM5 net1 net4 0 0 sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0 sd=0
++ mult=3 m=3
+XM2 net3 VinP net1 0 sky130_fd_pr__nfet_01v8_lvt L=0.8 W=4.8 nf=1 ad=1.392 as=1.392 pd=10.18 ps=10.18 nrd=0.0604166666666667
++ nrs=0.0604166666666667 sa=0 sb=0 sd=0 mult=1
+XM4 net3 net2 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=11.2 nf=1 ad=3.248 as=3.248 pd=22.98 ps=22.98 nrd=0.0258928571428571
++ nrs=0.0258928571428571 sa=0 sb=0 sd=0 mult=1
+XM6 Vout net4 0 0 sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0 sd=0
++ mult=13 m=13
+XM7 Vout net3 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=104 nf=14 ad=15.08 as=17.2342857142857 pd=108.06 ps=123.497142857143
++ nrd=0.00278846153846154 nrs=0.00278846153846154 sa=0 sb=0 sd=0 mult=1
+XC1 net5 Vout sky130_fd_pr__cap_mim_m3_1 W=30 L=30 MF=1
+Vdd Vdd 0 1.8
+Vp VinP 0 0.9
+Vn VinN 0 0.9
+XR5 net3 net5 0 sky130_fd_pr__res_high_po W=1 L=1 mult=1
+CL Vout 0 5p
+XMS1 net6 net6 Vdd Vdd sky130_fd_pr__pfet_01v8 L=8 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0 sd=0
++ mult=1
+XMP1 net7 net7 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=3.2 nf=1 ad=0.928 as=0.928 pd=6.98 ps=6.98 nrd=0.090625 nrs=0.090625 sa=0
++ sb=0 sd=0 mult=1
+XMP2 net4 net7 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=3.2 nf=1 ad=0.928 as=0.928 pd=6.98 ps=6.98 nrd=0.090625 nrs=0.090625 sa=0
++ sb=0 sd=0 mult=1
+XR9 0 net8 0 sky130_fd_pr__res_xhigh_po W=0.6 L=1.45 mult=1
+XMS2 net6 net4 0 0 sky130_fd_pr__nfet_01v8 L=0.8 W=1.6 nf=1 ad=0.464 as=0.464 pd=3.78 ps=3.78 nrd=0.18125 nrs=0.18125 sa=0 sb=0
++ sd=0 mult=1
+XMS3 net7 net6 0 0 sky130_fd_pr__nfet_01v8 L=0.8 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0 sd=0
++ mult=1
+XMN2 net7 net4 net8 0 sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=4 m=4
+XMN1 net4 net4 0 0 sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0 sd=0
++ mult=1
+**** begin user architecture code
+
+
+.lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+.option rshunt=1e12
+
+.control
+* ======================= user settings =======================
+* NOTE: ngspice turns the value of every 'set' variable into lower case,
+* so the two file paths are written directly in the lines marked PATH below.
+* process corners, temperatures (C) and supply voltages to sweep
+set corners = ( tt ss ff sf fs )
+set temps   = ( 0 27 85 )
+set vdds    = ( 1.8 )
+* element names in the testbench
+set vddsrc = Vdd
+set clname = CL
+* internal names of the input transistor M1 and the tail M5 (from 'show m')
+set m1 = m.xm1.msky130_fd_pr__nfet_01v8_lvt
+set m5 = m.xm5.msky130_fd_pr__nfet_01v8
+* load capacitance, compensation capacitance (for the SR estimate), ICMR test points
+set clval = 5p
+let cc    = 1.5e-12
+set vcmlo = 0.8
+set vcmhi = 1.1
+* ==============================================================
+
+* copy of this netlist up to the code blocks (circuit only, no .lib, no .control)
+echo /begin.user.architecture/q > /tmp/opamp_sed.txt
+echo w /tmp/opamp_core.cir >> /tmp/opamp_sed.txt
+* PATH: the netlist xschem writes for THIS schematic
+shell sed -n -f /tmp/opamp_sed.txt /headless/.xschem/simulations/opamp.spice
+
+set labels = ( )
+set l_itot = ( )
+set l_itail = ( )
+set l_sr = ( )
+set l_vos = ( )
+set l_a0 = ( )
+set l_gbw = ( )
+set l_pm = ( )
+set l_gmarg = ( )
+set l_cmrr = ( )
+set l_psrr = ( )
+set l_noise = ( )
+set l_mg1 = ( )
+set l_mg5 = ( )
+
+echo
+echo  corner temp VDD : Itot(uA) Itail(uA) SR(V/us) Vos(mV) A0(dB) GBW(MHz) PM(deg) GM(dB) CMRR(dB) PSRR(dB) Vn1k(nV/rtHz) M1marg@hi(mV) M5marg@lo(mV)
+
+foreach corner $corners
+  echo * corner wrapper > /tmp/opamp_corner_run.cir
+* PATH: the SKY130 model library
+  echo .lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice $corner >> /tmp/opamp_corner_run.cir
+  echo .include /tmp/opamp_core.cir >> /tmp/opamp_corner_run.cir
+  echo .option rshunt=1e12 >> /tmp/opamp_corner_run.cir
+  echo .end >> /tmp/opamp_corner_run.cir
+  source /tmp/opamp_corner_run.cir
+  alter $clname c=$clval
+  foreach t $temps
+    option temp=$t
+    foreach vs $vdds
+      alter $vddsrc dc=$vs
+      alter $vddsrc ac=0
+      alter Vp ac=0
+      alter Vn ac=0
+      alter Vn dc=0.9
+
+* --- operating point and offset (balance the output at 0.9 V)
+      dc Vp 0.85 0.95 5u
+      meas dc vbal find v(vinp) when v(vout)=0.9
+      let vos = (vbal - 0.9)*1e3
+      set r_vos = $&vos
+      alter Vp dc=$&vbal
+      op
+      let itot = -i($vddsrc)*1e6
+      let itail = @{$m5}[id]*1e6
+      let sr = @{$m5}[id]/cc/1e6
+      set r_itot = $&itot
+      set r_itail = $&itail
+      set r_sr = $&sr
+
+* --- open-loop AC
+      alter Vp ac=1
+      ac dec 30 1 1G
+      let ph = 180/pi*cph(v(vout))
+      meas ac a0 find vdb(vout) at=1
+      meas ac fu when vdb(vout)=0
+      meas ac phu find ph at=fu
+      meas ac f180 when ph=-180
+      meas ac g180 find vdb(vout) at=f180
+      let pm = 180 + phu
+      let gbw = fu/1e6
+      let gmarg = -g180
+      set r_a0 = $&a0
+      set r_gbw = $&gbw
+      set r_pm = $&pm
+      set r_gmarg = $&gmarg
+
+* --- CMRR and PSRR at 1 Hz
+      alter Vn ac=1
+      ac lin 1 1 1
+      let acm = vdb(vout)
+      let cmrr = $r_a0 - acm
+      set r_cmrr = $&cmrr
+      alter Vp ac=0
+      alter Vn ac=0
+      alter $vddsrc ac=1
+      ac lin 1 1 1
+      let avdd = vdb(vout)
+      let psrr = $r_a0 - avdd
+      set r_psrr = $&psrr
+      alter $vddsrc ac=0
+      alter Vp ac=1
+
+* --- input noise at 1 kHz
+      noise v(vout) Vp dec 10 100 10k
+      setplot previous
+      let vn = inoise_spectrum[10]*1e9
+      set r_noise = $&vn
+      alter Vp ac=0
+
+* --- ICMR edges: M5 margin at the low Vcm, M1 margin at the high Vcm
+      alter Vn dc=$vcmlo
+      let lo = $vcmlo - 0.05
+      let hi = $vcmlo + 0.05
+      dc Vp $&lo $&hi 10u
+      meas dc vb find v(vinp) when v(vout)=0.9
+      alter Vp dc=$&vb
+      op
+      let mg5 = (@{$m5}[vds] - @{$m5}[vdsat])*1e3
+      set r_mg5 = $&mg5
+      alter Vn dc=$vcmhi
+      let lo = $vcmhi - 0.05
+      let hi = $vcmhi + 0.05
+      dc Vp $&lo $&hi 10u
+      meas dc vb find v(vinp) when v(vout)=0.9
+      alter Vp dc=$&vb
+      op
+      let mg1 = (@{$m1}[vds] - @{$m1}[vdsat])*1e3
+      set r_mg1 = $&mg1
+
+* --- print this run and store it
+      echo $corner $t $vs : $r_itot $r_itail $r_sr $r_vos $r_a0 $r_gbw $r_pm $r_gmarg $r_cmrr $r_psrr $r_noise $r_mg1 $r_mg5
+      set labels  = ( $labels $corner/{$t}C/{$vs}V )
+      set l_itot  = ( $l_itot $r_itot )
+      set l_itail = ( $l_itail $r_itail )
+      set l_sr    = ( $l_sr $r_sr )
+      set l_vos   = ( $l_vos $r_vos )
+      set l_a0    = ( $l_a0 $r_a0 )
+      set l_gbw   = ( $l_gbw $r_gbw )
+      set l_pm    = ( $l_pm $r_pm )
+      set l_gmarg = ( $l_gmarg $r_gmarg )
+      set l_cmrr  = ( $l_cmrr $r_cmrr )
+      set l_psrr  = ( $l_psrr $r_psrr )
+      set l_noise = ( $l_noise $r_noise )
+      set l_mg1   = ( $l_mg1 $r_mg1 )
+      set l_mg5   = ( $l_mg5 $r_mg5 )
+      alter Vn dc=0.9
+    end
+  end
+  remcirc
+end
+
+* ======================= summary: min and max of every spec =======================
+setplot new
+compose r_itot  values $l_itot
+compose r_itail values $l_itail
+compose r_sr    values $l_sr
+compose r_vos   values $l_vos
+compose r_a0    values $l_a0
+compose r_gbw   values $l_gbw
+compose r_pm    values $l_pm
+compose r_gmarg values $l_gmarg
+compose r_cmrr  values $l_cmrr
+compose r_psrr  values $l_psrr
+compose r_noise values $l_noise
+compose r_mg1   values $l_mg1
+compose r_mg5   values $l_mg5
+echo
+echo ================ SUMMARY over all corners, temperatures and supplies ================
+echo  spec : minimum (where) / maximum (where)
+foreach s itot itail sr vos a0 gbw pm gmarg cmrr psrr noise mg1 mg5
+  let v = r_{$s}
+  let idx = vector(length(v)) + 1
+  let vmin = vecmin(v)
+  let vmax = vecmax(v)
+  let kmin = vecmax(idx*(v le vmin))
+  let kmax = vecmax(idx*(v ge vmax))
+  set wmin = $labels[$&kmin]
+  set wmax = $labels[$&kmax]
+  echo $s : $&vmin ( $wmin ) / $&vmax ( $wmax )
+end
+echo
+echo Units: itot, itail uA - sr V/us - vos mV - a0, gmarg, cmrr, psrr dB - gbw MHz - pm deg - noise nV/rtHz at 1 kHz - mg1, mg5 mV (vds-vdsat, must stay positive)
+.endc
+
+
+**** end user architecture code
+**.ends
+.end

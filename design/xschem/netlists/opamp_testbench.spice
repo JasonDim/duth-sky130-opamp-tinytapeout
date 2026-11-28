@@ -1,0 +1,40 @@
+** sch_path: /foss/designs/opamp_research/xschem/reference_995c706/opamp_testbench.sch
+**.subckt opamp_testbench
+*  x1 -  opamp_for_symbol  IS MISSING !!!!
+Vdd Vdd 0 1.8
+Vin1 net1 0 SINE(0.6 0.005 40k)
+Vin2 Vin1 0 0.6
+CL Vout 0 3p
+R1 Vout 0 300k
+R2 Vout Vin2 30k
+R3 net1 Vin2 1k
+**** begin user architecture code
+
+** opencircuitdesign pdks install
+.lib /foss/pdks/sky130A/libs.tech/combined/sky130.lib.spice tt
+
+
+
+* Keep this option for Sky130 MOSFET binning
+.option wnflag=1
+
+.control
+  * Save only your specific nets (faster & smaller .raw file than 'save all')
+  save v(Vin1) v(Vin2) v(Vout) i(Vdd)
+
+  * Run transient analysis: <step_size> <stop_time>
+  * Example below: 10ns step up to 5us (good for a 1 MHz sine wave)
+  tran 100n 500u
+
+  * Option A: Open ngspice's built-in interactive plot window
+  plot v(Vout)
+  plot v(Vin1) v(Vin2)
+	plot i(Vdd)
+  * Option B: Write data to a .raw file so you can view it inside xschem
+  *write tran_sim.raw
+.endc
+
+
+**** end user architecture code
+**.ends
+.end

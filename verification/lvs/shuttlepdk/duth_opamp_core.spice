@@ -1,0 +1,121 @@
+* NGSPICE file created from duth_opamp_core.ext - technology: sky130A
+
+.subckt r2_MS1 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=8
+.ends
+
+.subckt r2_MS2 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.464 pd=3.78 as=0.464 ps=3.78 w=1.6 l=0.8
+.ends
+
+.subckt r2_MS3 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=0.8
+.ends
+
+.subckt r2_MP1 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.928 pd=6.98 as=0.928 ps=6.98 w=3.2 l=0.8
+.ends
+
+.subckt r2_MP2 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=0.928 pd=6.98 as=0.928 ps=6.98 w=3.2 l=0.8
+.ends
+
+.subckt r2_MN1 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.8
+.ends
+
+.subckt r2_MN2 B D0 G S1 D2 S3 a_407_n831#
+X0 S3 G D2 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X1 D2 G S1 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X2 S1 G D0 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=0.8
+X3 a_407_n831# G S3 B sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=0.8
+.ends
+
+.subckt r2_R5 B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_high_po w=1 l=1
+.ends
+
+.subckt r2_M1 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8_lvt ad=1.392 pd=10.18 as=1.392 ps=10.18 w=4.8 l=0.8
+.ends
+
+.subckt r2_M2 B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8_lvt ad=1.392 pd=10.18 as=1.392 ps=10.18 w=4.8 l=0.8
+.ends
+
+.subckt r2_M3 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=3.248 pd=22.98 as=3.248 ps=22.98 w=11.2 l=0.8
+.ends
+
+.subckt r2_M4 B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8 ad=3.248 pd=22.98 as=3.248 ps=22.98 w=11.2 l=0.8
+.ends
+
+.subckt r2_R9 B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po w=0.6 l=1.45
+.ends
+
+.subckt r2_M5 B D0 G S1 D2 S2
+X0 S2 G D2 B sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=0.8
+X1 S1 G D0 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=0.8
+X2 D2 G S1 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+.ends
+
+.subckt r2_M6 B D0 G S1 D2 S3 D4 S5 D6 S7 D8 S9 D10 S11 D12 S12
+X0 D10 G S9 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X1 D8 G S7 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X2 D6 G S5 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X3 S3 G D2 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X4 S11 G D10 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X5 S5 G D4 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X6 D2 G S1 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X7 S9 G D8 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X8 D12 G S11 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X9 S7 G D6 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X10 S12 G D12 B sky130_fd_pr__nfet_01v8 ad=2.32 pd=16.58 as=1.16 ps=8.29 w=8 l=0.8
+X11 D4 G S3 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=1.16 ps=8.29 w=8 l=0.8
+X12 S1 G D0 B sky130_fd_pr__nfet_01v8 ad=1.16 pd=8.29 as=2.32 ps=16.58 w=8 l=0.8
+.ends
+
+.subckt r2_M7 B D0 G S1 D2 S3 D4 S5 D6 S7 D8 S9 D10 S11 D12 S13 a_1497_n779#
+X0 a_1497_n779# G S13 B sky130_fd_pr__pfet_01v8 ad=2.1547 pd=15.44 as=1.07735 ps=7.72 w=7.43 l=0.8
+X1 S7 G D6 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X2 D4 G S3 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X3 S1 G D0 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=2.1547 ps=15.44 w=7.43 l=0.8
+X4 D6 G S5 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X5 S11 G D10 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X6 S9 G D8 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X7 D12 G S11 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X8 S13 G D12 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X9 S3 G D2 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X10 D8 G S7 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X11 S5 G D4 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X12 D2 G S1 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+X13 D10 G S9 B sky130_fd_pr__pfet_01v8 ad=1.07735 pd=7.72 as=1.07735 ps=7.72 w=7.43 l=0.8
+.ends
+
+.subckt r2_C1 C2 C1
+X0 C1 C2 sky130_fd_pr__cap_mim_m3_1 l=30 w=30
+.ends
+
+.subckt duth_opamp_core VinN VinP Vout Vss Vdd
+XXMS1 Vdd XMS3/G Vdd XMS3/G r2_MS1
+XXMS2 Vss XMS3/G Vss XM6/G r2_MS2
+XXMS3 Vss XMS3/D Vss XMS3/G r2_MS3
+XXMP1 Vdd XMS3/D Vdd XMS3/D r2_MP1
+XXMP2 Vdd XM6/G Vdd XMS3/D r2_MP2
+XXMN1 Vss XM6/G Vss XM6/G r2_MN1
+XXMN2 Vss XR9/R1 XM6/G XMS3/D XR9/R1 XMS3/D XR9/R1 r2_MN2
+XXR5 Vss XR5/R1 XM7/G r2_R5
+XXM1 Vss XM4/G XM2/S VinN r2_M1
+XXM2 Vss XM7/G XM2/S VinP r2_M2
+XXM3 Vdd XM4/G Vdd XM4/G r2_M3
+XXM4 Vdd XM7/G Vdd XM4/G r2_M4
+XXR9 Vss XR9/R1 Vss r2_R9
+XXM5 Vss XM2/S XM6/G Vss XM2/S Vss r2_M5
+XXM6 Vss Vout XM6/G Vss Vout Vss Vout Vss Vout Vss Vout Vss Vout Vss Vout Vss r2_M6
+XXM7 Vdd Vdd XM7/G Vout Vdd Vout Vdd Vout Vdd Vout Vdd Vout Vdd Vout Vdd Vout Vdd
++ r2_M7
+XXC1 Vout XR5/R1 r2_C1
+.ends
+

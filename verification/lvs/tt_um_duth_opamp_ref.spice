@@ -1,0 +1,11 @@
+* Wrapper LVS reference rev3 (hand-written, auditable). Core = Xschem-derived duth_opamp_core_lvs.spice (DUTh 995c706).
+* Pin map: ua[0]=VinP ua[1]=VinN ua[2]=Vout VDPWR=Vdd VGND=Vss
+* Tie-offs (layout): uo_out[7:0], uio_out[7:0], uio_oe[7:0] -> VGND; Magic merges these 24 ports into VGND
+* (24 'electrically shorted' warnings, all with VGND), so they are not separate pins here.
+* ua[7:3] (rev3): no metal, unconnected. ui_in[7:0], uio_in[7:0], clk, ena, rst_n: unconnected inputs.
+.include /foss/designs/opamp_research/xschem/netlists_995c706/duth_opamp_core_lvs.spice
+.subckt tt_um_duth_opamp clk ena rst_n ua[0] ua[1] ua[2] ua[3] ua[4] ua[5] ua[6] ua[7]
++ ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7] uio_in[0]
++ uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7] VDPWR VGND
+Xcore VDPWR ua[2] ua[1] ua[0] VGND duth_opamp_core
+.ends tt_um_duth_opamp

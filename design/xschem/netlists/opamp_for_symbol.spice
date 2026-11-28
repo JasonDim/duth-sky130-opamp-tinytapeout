@@ -1,0 +1,40 @@
+** sch_path: /foss/designs/opamp_research/xschem/reference_995c706/opamp_for_symbol.sch
+**.subckt opamp_for_symbol Vdd Vout VinN VinP Vss
+*.ipin Vdd
+*.ipin VinN
+*.ipin VinP
+*.ipin Vout
+*.ipin Vss
+XM1 net2 VinN net1 0 sky130_fd_pr__nfet_01v8_lvt L=0.8 W=4.8 nf=1 ad=1.392 as=1.392 pd=10.18 ps=10.18 nrd=0.0604166666666667
++ nrs=0.0604166666666667 sa=0 sb=0 sd=0 mult=1
+XM3 net2 net2 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=11.2 nf=1 ad=3.248 as=3.248 pd=22.98 ps=22.98 nrd=0.0258928571428571
++ nrs=0.0258928571428571 sa=0 sb=0 sd=0 mult=1
+XM5 net1 net4 Vss Vss sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=3 m=3
+XM2 net3 VinP net1 0 sky130_fd_pr__nfet_01v8_lvt L=0.8 W=4.8 nf=1 ad=1.392 as=1.392 pd=10.18 ps=10.18 nrd=0.0604166666666667
++ nrs=0.0604166666666667 sa=0 sb=0 sd=0 mult=1
+XM4 net3 net2 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=11.2 nf=1 ad=3.248 as=3.248 pd=22.98 ps=22.98 nrd=0.0258928571428571
++ nrs=0.0258928571428571 sa=0 sb=0 sd=0 mult=1
+XM6 Vout net4 Vss Vss sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=13 m=13
+XM7 Vout net3 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=104 nf=14 ad=15.08 as=17.2342857142857 pd=108.06 ps=123.497142857143
++ nrd=0.00278846153846154 nrs=0.00278846153846154 sa=0 sb=0 sd=0 mult=1
+XC1 net5 Vout sky130_fd_pr__cap_mim_m3_1 W=30 L=30 MF=1
+XR5 net3 net5 0 sky130_fd_pr__res_high_po W=1 L=1 mult=1
+XMS1 net6 net6 Vdd Vdd sky130_fd_pr__pfet_01v8 L=8 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0 sd=0
++ mult=1
+XMP1 net7 net7 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=3.2 nf=1 ad=0.928 as=0.928 pd=6.98 ps=6.98 nrd=0.090625 nrs=0.090625 sa=0
++ sb=0 sd=0 mult=1
+XMP2 net4 net7 Vdd Vdd sky130_fd_pr__pfet_01v8 L=0.8 W=3.2 nf=1 ad=0.928 as=0.928 pd=6.98 ps=6.98 nrd=0.090625 nrs=0.090625 sa=0
++ sb=0 sd=0 mult=1
+XR9 Vss net8 Vss sky130_fd_pr__res_xhigh_po W=0.6 L=1.45 mult=1
+XMS2 net6 net4 Vss Vss sky130_fd_pr__nfet_01v8 L=0.8 W=1.6 nf=1 ad=0.464 as=0.464 pd=3.78 ps=3.78 nrd=0.18125 nrs=0.18125 sa=0
++ sb=0 sd=0 mult=1
+XMS3 net7 net6 Vss Vss sky130_fd_pr__nfet_01v8 L=0.8 W=0.5 nf=1 ad=0.145 as=0.145 pd=1.58 ps=1.58 nrd=0.58 nrs=0.58 sa=0 sb=0 sd=0
++ mult=1
+XMN2 net7 net4 net8 Vss sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=4 m=4
+XMN1 net4 net4 Vss Vss sky130_fd_pr__nfet_01v8 L=0.8 W=8 nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=1
+**.ends
+.end
