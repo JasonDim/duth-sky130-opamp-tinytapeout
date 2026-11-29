@@ -66,9 +66,7 @@ Each file was copied from the local verified project (`opamp_research/`, path re
 | `design/xschem/reference_995c706/pmos_characterization.sch` | `xschem/reference_995c706/pmos_characterization.sch` | `cc681fb332e2f78f…` |
 | `design/xschem/reference_995c706/untitled.sch` | `xschem/reference_995c706/untitled.sch` | `4ab6cbd11c15c6b2…` |
 | `documentation/engineering_record/FLOORPLAN.md` | `documentation/FLOORPLAN.md` | `31fe8032683b4d8a…` |
-| `documentation/engineering_record/LOCAL_AUDIT.md` | `documentation/LOCAL_AUDIT.md` | `d3ab1b1056a31098…` |
 | `documentation/engineering_record/PORT_MAP.md` | `documentation/PORT_MAP.md` | `0fa53454ad2970d1…` |
-| `documentation/engineering_record/PROJECT_HANDOVER_2026-11-24.md` | `documentation/PROJECT_HANDOVER_2026-11-24.md` | `17878fc03060a7af…` |
 | `documentation/engineering_record/REFERENCE_DIFF.md` | `documentation/REFERENCE_DIFF.md` | `78749b8a03e5eed5…` |
 | `documentation/engineering_record/SUBMISSION_READINESS.md` | `documentation/SUBMISSION_READINESS.md` | `9a43520cd9635f81…` |
 | `documentation/engineering_record/TINYTAPEOUT_COMPLIANCE_CHECKLIST.csv` | `documentation/TINYTAPEOUT_COMPLIANCE_CHECKLIST.csv` | `8071e5ab34559148…` |

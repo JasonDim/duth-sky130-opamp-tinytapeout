@@ -1,13 +1,13 @@
 ---
 title: "DUTh SKY130 Two-Stage Operational Amplifier — Technical Report"
-subtitle: "Physical implementation, verification and characterization for Tiny Tapeout (tt_um_duth_opamp, layout rev4C release candidate; rev3 fallback)"
+subtitle: "Physical implementation, verification and characterization for Tiny Tapeout (tt_um_duth_opamp, layout rev4C production; rev3 fallback)"
 author: "Pantelis Fraidakis, Iason Dimopoulos — DUTh-FET Lab, Democritus University of Thrace (DUTh)"
 date: "2026-11-28"
 ---
 
 > **Revision note (2026-11-28).**
-> - The submission candidate is **rev4C**: the frozen rev3 circuit plus the DUTh-FET logo as electrically floating met4 art (§3.1).
-> - rev4C is a **release candidate pending owner approval**; rev3 remains the verified fallback.
+> - The production revision is **rev4C**: the frozen rev3 circuit plus the DUTh-FET logo as electrically floating met4 art (§3.1).
+> - rev4C is the **production revision** (approved 2026-11-29); rev3 remains the verified fallback. The fabrication submission is https://github.com/JasonDim/ttsky26d-duth-opamp.
 > - The amplifier core, every device, every routed net and every pin are identical in both revisions. All core-level results in §4–§8 therefore apply to both.
 > - The rev3-vs-rev4C regression is in `documentation/LOGO_REGRESSION_REPORT.md`.
 
@@ -103,7 +103,7 @@ date: "2026-11-28"
 
 | Revision | File | SHA-256 |
 |---|---|---|
-| **rev4C** (candidate, in `gds/`, `lef/`) | `gds/tt_um_duth_opamp.gds` | `6617a711d6c15f89465c7318455287252b473e17da93feed6b135e0d63b9d707` |
+| **rev4C** (production, in `gds/`, `lef/`) | `gds/tt_um_duth_opamp.gds` | `6617a711d6c15f89465c7318455287252b473e17da93feed6b135e0d63b9d707` |
 | | `lef/tt_um_duth_opamp.lef` | `7722b74fe889283388bebb7018347cc9ec393973b4607a5b4095c5ae93175155` |
 | rev3 (fallback) | `gds/tt_um_duth_opamp.gds` | `e01290a60bfcc5db1736a61d5633ed8cefeb79e1888134c673ab9f6c47a774ff` |
 | | `lef/tt_um_duth_opamp.lef` | `e0ce8320d2ef2b3d8365c9bf8aa9210620b123827ee68269bf7073d53986e631` |
@@ -303,7 +303,11 @@ Phase margin of a unity-gain follower vs external load (tt, 27 °C; worst PVT in
 - An open-loop DC sweep at its extreme converged to a high-current solution (IDD ≈ 2.5 mA).
 - `.nodeset` forcing found 0 such equilibria in 44 attempts.
 - 712 transients started from forced states all returned to the normal bias within 30 µs.
-- The solution is therefore dynamically unstable and not persistent.
+- *[Corrected 2026-11-28]* An earlier version said the solution is "dynamically unstable". That is superseded.
+  - A 300 µs transient started from the same kind of solution (sf, 27 °C, 1.62 V; IDD 2.66 mA) stays there. It is an equilibrium of the simulated equations.
+  - It is **non-physical**: 83 node voltages lie outside the 0 … 1.62 V rails (R9 terminal −4.76 V, VGND mesh nodes ≈ −3.3 V).
+  - It is **unreachable from any physical state**: every forced-state transient (616 at wrapper level, 712 at core level) and every supply sequence returns to the normal bias.
+  - It is identical in rev3 and rev4C. See `LOGO_REGRESSION_REPORT.md` §7.2.
 
 ![Startup](../images/plots/startup.png)
 
@@ -334,9 +338,7 @@ Phase margin of a unity-gain follower vs external load (tt, 27 °C; worst PVT in
    - Its tree is identical across ttsky25a through ttsky26c.
    - The ttsky26d multiplexer is not yet published.
 5. **Simulation only.** No silicon data exists yet.
-6. **rev4C electrical regression.**
-   - Its status is tracked in `documentation/LOGO_REGRESSION_REPORT.md` §7.
-   - Until every family there is complete, the corner, startup and Monte Carlo results in this report are established for the rev3 core. They carry over to rev4C through the netlist equivalence in §4.
+6. **rev4C electrical regression: complete (2026-11-29).** All 10 families give results equivalent to rev3 within their thresholds; see `documentation/LOGO_REGRESSION_REPORT.md`.
 7. **Logo after fill.** The chip-level dummy fill places met4 squares in the gaps of the logo. This lowers its visual contrast; it has no electrical effect.
 
 # 9. Reproduction

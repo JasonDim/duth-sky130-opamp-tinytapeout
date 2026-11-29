@@ -4,13 +4,13 @@ This table lists every file that is **added** in, or **changed** from, the froze
 For these paths it supersedes `SOURCES.md`; all other files are unchanged from rev3 and `SOURCES.md` applies.
 Paths in the origin column are relative to `/foss/designs/` in the original project.
 
-Files: 114 (97 added, 17 changed).
+Files: 140 (122 added, 18 changed).
 
 | Repository file | State | Origin | SHA-256 (repository copy) |
 |---|---|---|---|
-| `FINAL_SUBMISSION_CHECKLIST.md` | changed | written or updated for the rev4C repository | `d65a1b2c0f246d32…` |
+| `FINAL_SUBMISSION_CHECKLIST.md` | changed | written or updated for the rev4C repository | `ff4987833a407598…` |
 | `NOTICE.md` | changed | written or updated for the rev4C repository | `03bda60701975aa2…` |
-| `README.md` | changed | written or updated for the rev4C repository | `b1c3917de97643bb…` |
+| `README.md` | changed | written or updated for the rev4C repository | `6926c3ca07673f50…` |
 | `design/logo/NOTICE.md` | added | `opamp_research/layout/rev4_logo/candidates/logo_90.*`, `documentation/duth_fet_logo.png`, `variants/C_logo90/placement.env` | `dc3f341d33c76dce…` |
 | `design/logo/duth_fet_logo.png` | added | `opamp_research/layout/rev4_logo/candidates/logo_90.*`, `documentation/duth_fet_logo.png`, `variants/C_logo90/placement.env` | `a57aa7965c9e9f4f…` |
 | `design/logo/placement.env` | added | `opamp_research/layout/rev4_logo/candidates/logo_90.*`, `documentation/duth_fet_logo.png`, `variants/C_logo90/placement.env` | `a447c5dda85d355b…` |
@@ -23,13 +23,14 @@ Files: 114 (97 added, 17 changed).
 | `design/xschem/netlists/NOTICE.md` | added | written or updated for the rev4C repository | `8a1003824ee3666c…` |
 | `design/xschem/reference_995c706/NOTICE.md` | added | written or updated for the rev4C repository | `c37dadfafea82a66…` |
 | `docs/info.md` | changed | written or updated for the rev4C repository | `9fb1e11f6b9d29a1…` |
-| `documentation/LOGO_REGRESSION_REPORT.md` | added | written for rev4C (master copy in `opamp_research/documentation/`) | `67cbde9a3489317c…` |
+| `documentation/LOGO_REGRESSION_REPORT.md` | added | written for rev4C (master copy in `opamp_research/documentation/`) | `7ce8451013ff43d7…` |
 | `documentation/PORTABILITY_CHANGES.md` | changed | written or updated for the rev4C repository | `ac62a83c9d3b0c4a…` |
-| `documentation/SILICON_ART_REPORT.md` | added | written for rev4C (master copy in `opamp_research/documentation/`) | `f2daea7f91939cb3…` |
-| `documentation/SOURCES.md` | changed | written or updated for the rev4C repository | `574af8d9a43e809f…` |
-| `documentation/TECHNICAL_REPORT.md` | changed | written or updated for the rev4C repository | `5e83f61f46e5ed45…` |
-| `documentation/TECHNICAL_REPORT.pdf` | changed | written or updated for the rev4C repository | `6ecfa0e7e1965af6…` |
+| `documentation/SILICON_ART_REPORT.md` | added | written for rev4C (master copy in `opamp_research/documentation/`) | `4d377956ff75587c…` |
+| `documentation/SOURCES.md` | changed | written or updated for the rev4C repository | `82f78d8fc77b66c3…` |
+| `documentation/TECHNICAL_REPORT.md` | changed | written or updated for the rev4C repository | `5788eada96a4f16f…` |
+| `documentation/TECHNICAL_REPORT.pdf` | changed | written or updated for the rev4C repository | `0788ce77675424d6…` |
 | `documentation/datasheet_local_build.pdf` | added | written or updated for the rev4C repository | `c901866f460f011d…` |
+| `documentation/engineering_record/README.md` | changed | written or updated for the rev4C repository | `1c475f0113135a05…` |
 | `documentation/scripts/build_datasheet_local.sh` | added | written or updated for the rev4C repository | `827e64cf35e24798…` |
 | `documentation/scripts/build_report_pdf.py` | added | written or updated for the rev4C repository | `2ef93bebe3086723…` |
 | `gds/tt_um_duth_opamp.gds` | changed | `opamp_research/layout/rev4_logo/variants/C_logo90/{gds,lef}/` (checksum-gated: GDS 6617a711…, LEF 7722b74f…) | `6617a711d6c15f89…` |
@@ -80,16 +81,41 @@ Files: 114 (97 added, 17 changed).
 | `verification/logo_rev4C/regression/compare_C_vs_C_shunt1e15.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `fe3652e0abe8006c…` |
 | `verification/logo_rev4C/regression/compare_rev3_conly_vs_C_conly.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `b45a6ff83c222361…` |
 | `verification/logo_rev4C/regression/compare_rev3_vs_C.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `36101f52fe4ec6b2…` |
+| `verification/logo_rev4C/regression/compare_rev3_vs_C_dcpoint.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `261af116e0b37c38…` |
+| `verification/logo_rev4C/regression/compare_rev3_vs_C_envelope.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `9bb0581dacbbc3df…` |
+| `verification/logo_rev4C/regression/compare_rev3_vs_C_load.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `5557cc22522afeca…` |
 | `verification/logo_rev4C/regression/compare_rev3_vs_C_pvt.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `cf748e48d5623f56…` |
+| `verification/logo_rev4C/regression/compare_rev3_vs_C_rccorners.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `fa6d5d48edec5e38…` |
+| `verification/logo_rev4C/regression/compare_rev3_vs_C_res.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `022a1d40fae181d9…` |
 | `verification/logo_rev4C/regression/compare_rev3_vs_C_vslow_AB.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `aab2b7ac35f37869…` |
 | `verification/logo_rev4C/regression/compare_waves_rev3_vs_C.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `254c40d4e41bcadd…` |
+| `verification/logo_rev4C/regression/diag_mc_outliers/mc_corrected_summary.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `e5fccdf953426803…` |
+| `verification/logo_rev4C/regression/diag_mc_outliers/mc_outlier_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `e30f93ee9057ae7c…` |
+| `verification/logo_rev4C/regression/diag_mc_outliers/mc_seed_physical.py` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `e5d6174ccaf11475…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/C_ac_nodeset.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `343f4ebc1f3b38c6…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/C_ac_nodeset_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `65e74abed22f2a95…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/C_clac_nodeset.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `c58fa236e9083314…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/C_clac_nodeset_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `25cb718f1affc22a…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/C_tran_state.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `39ddfb4da5a01d28…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/C_tran_state_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `c909a81e5d32b8ce…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/rev3_ac_nodeset.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `44dd5051db0da6be…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/rev3_ac_nodeset_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `65e74abed22f2a95…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/rev3_clac_nodeset.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `279937f01cebe806…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/rev3_clac_nodeset_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `25cb718f1affc22a…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/rev3_tran_state.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `0e7fa84e15d9e132…` |
+| `verification/logo_rev4C/regression/diag_res_sf_r130_125_162/rev3_tran_state_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `c909a81e5d32b8ce…` |
 | `verification/logo_rev4C/regression/diag_settle_sf27_162/C_op_of_settle_deck.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `701bc42b2d4b86ca…` |
+| `verification/logo_rev4C/regression/diag_settle_sf27_162/C_persistence_300us.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `7193870ecc99070b…` |
 | `verification/logo_rev4C/regression/diag_settle_sf27_162/C_settle_after_supply_ramp.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `ef5769a8a7f5dd69…` |
 | `verification/logo_rev4C/regression/diag_settle_sf27_162/dc_op_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `0b7a6fc4d9c89d16…` |
 | `verification/logo_rev4C/regression/diag_settle_sf27_162/diag_summary.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `83956789eb5dc0b7…` |
+| `verification/logo_rev4C/regression/diag_settle_sf27_162/out_of_rail_nodes.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `5a2fa175862262d9…` |
+| `verification/logo_rev4C/regression/diag_settle_sf27_162/persistence_300us_results.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `69cfb8ad4d2a968b…` |
 | `verification/logo_rev4C/regression/diag_settle_sf27_162/rev3_op_of_settle_deck.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `671c28accb261237…` |
+| `verification/logo_rev4C/regression/diag_settle_sf27_162/rev3_persistence_300us.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `5f35e89552a1faa5…` |
 | `verification/logo_rev4C/regression/diag_settle_sf27_162/rev3_settle_after_supply_ramp.cir` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `9e90d9c7c4f3d725…` |
 | `verification/logo_rev4C/regression/raw_waveform_diff_after_pvt.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `ef63c7279809c774…` |
+| `verification/logo_rev4C/regression/raw_waveform_diff_final.md` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `24f61f0fd6bf6cc3…` |
 | `verification/logo_rev4C/regression/scripts/NOTES.txt` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `5c7d0159139768c2…` |
 | `verification/logo_rev4C/regression/scripts/campaign.sh` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `4161d800e10a252a…` |
 | `verification/logo_rev4C/regression/scripts/compare_results.py` | added | `opamp_research/layout/rev4_logo/sim/regression*/` comparison outputs | `b700377256e5f2b5…` |

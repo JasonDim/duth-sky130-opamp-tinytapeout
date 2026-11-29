@@ -1,0 +1,52 @@
+* {'kind': 'wrap_rc', 'lib': 'sf_r9x130_r5x130', 'temp': 125, 'vdd': 1.62, 'cl': '5p', 'path': 'none', 'rlib': True, 'tag': 'wrap_rc_sf_r9x130_r5x130_125_1.62_5p_pnone_rs0'}
+.lib /foss/designs/opamp_research/layout/rev4_logo/sim/regression_resume_20261128/C/rlib/res_sensitivity.lib.spice sf_r9x130_r5x130
+.option wnflag=1
+.temp 125
+.include /foss/designs/opamp_research/layout/rev4_logo/sim/C_logo90_pex_rc_simshunt.spice
+.subckt dut VDD VSS INP INN OUT
+Xd NC_clk NC_ena NC_rst_n INP INN OUT NC_ua_3_ NC_ua_4_ NC_ua_5_ NC_ua_6_ NC_ua_7_ NC_ui_in_0_ NC_ui_in_1_ NC_ui_in_2_ NC_ui_in_3_ NC_ui_in_4_ NC_ui_in_5_ NC_ui_in_6_ NC_ui_in_7_ NC_uio_in_0_ NC_uio_in_1_ NC_uio_in_2_ NC_uio_in_3_ NC_uio_in_4_ NC_uio_in_5_ NC_uio_in_6_ NC_uio_in_7_ VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VSS VDD VSS tt_um_duth_opamp_pexflat
+Rnc_0 NC_clk VSS 1e12
+Rnc_1 NC_ena VSS 1e12
+Rnc_2 NC_rst_n VSS 1e12
+Rnc_3 NC_ua_3_ VSS 1e12
+Rnc_4 NC_ua_4_ VSS 1e12
+Rnc_5 NC_ua_5_ VSS 1e12
+Rnc_6 NC_ua_6_ VSS 1e12
+Rnc_7 NC_ua_7_ VSS 1e12
+Rnc_8 NC_ui_in_0_ VSS 1e12
+Rnc_9 NC_ui_in_1_ VSS 1e12
+Rnc_10 NC_ui_in_2_ VSS 1e12
+Rnc_11 NC_ui_in_3_ VSS 1e12
+Rnc_12 NC_ui_in_4_ VSS 1e12
+Rnc_13 NC_ui_in_5_ VSS 1e12
+Rnc_14 NC_ui_in_6_ VSS 1e12
+Rnc_15 NC_ui_in_7_ VSS 1e12
+Rnc_16 NC_uio_in_0_ VSS 1e12
+Rnc_17 NC_uio_in_1_ VSS 1e12
+Rnc_18 NC_uio_in_2_ VSS 1e12
+Rnc_19 NC_uio_in_3_ VSS 1e12
+Rnc_20 NC_uio_in_4_ VSS 1e12
+Rnc_21 NC_uio_in_5_ VSS 1e12
+Rnc_22 NC_uio_in_6_ VSS 1e12
+Rnc_23 NC_uio_in_7_ VSS 1e12
+.ends dut
+VDD vdd 0 pwl(0 0 10u 1.62)
+VSS vss 0 0
+Xdut vdd vss einp einn eout dut
+VFB eout einn 0
+CL eout 0 5p
+VIN einp 0 0.81
+
+.control
+set num_threads=1
+tran 10n 60u uic
+meas tran n0 find v(xdut.xd.xcore.xr9.r1) at=60u
+meas tran n1 find v(xdut.xd.xcore.xms3.d) at=60u
+meas tran n2 find v(xdut.xd.xcore.xms3.g) at=60u
+meas tran n3 find v(xdut.xd.xcore.xms2.g) at=60u
+meas tran n4 find v(xdut.xd.xcore.xm4.g) at=60u
+meas tran n5 find v(xdut.xd.xcore.xm5.d0) at=60u
+meas tran n6 find v(eout) at=60u
+quit
+.endc
+.end

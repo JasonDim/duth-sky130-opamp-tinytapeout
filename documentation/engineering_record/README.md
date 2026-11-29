@@ -10,3 +10,5 @@ The current, authoritative statements are in:
 - `../../FINAL_SUBMISSION_CHECKLIST.md`.
 
 Absolute paths (`/foss/designs/opamp_research/...`) refer to the original project folder.
+
+**Publication note (2026-11-29):** two internal working notes (a project handover note and a local audit note) are not part of the public repository. They are kept in the original project records and in the git history (commit `rev3-fallback`).

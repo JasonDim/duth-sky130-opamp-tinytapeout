@@ -1,0 +1,10 @@
+rev3_persistence_300us.log:vo_10u              =  9.87804e-02
+rev3_persistence_300us.log:vo_50u              =  9.87804e-02
+rev3_persistence_300us.log:vo_100u             =  9.87804e-02
+rev3_persistence_300us.log:vo_300u             =  9.87804e-02
+rev3_persistence_300us.log:idd_300u            =  2.66251e-03
+C_persistence_300us.log:vo_10u              =  9.87818e-02
+C_persistence_300us.log:vo_50u              =  9.87818e-02
+C_persistence_300us.log:vo_100u             =  9.87818e-02
+C_persistence_300us.log:vo_300u             =  9.87818e-02
+C_persistence_300us.log:idd_300u            =  2.66251e-03

@@ -1,9 +1,20 @@
 # Logo regression report: rev3 → rev4C (DUTh-FET met4 silicon art)
 
-**Status: IN PROGRESS.** Last updated 2026-11-28 15:45 CET.
-- rev4C is a **release candidate. It is not approved for production.**
-- rev3 (`e01290a6…a774ff`) is the verified fallback.
-- Sections marked **INCOMPLETE** are not passed.
+**Status: COMPLETE — rev4C approved for production by the owners on 2026-11-29.** Last updated 2026-11-29 04:40 CET.
+- rev4C is the **production revision**, submitted through https://github.com/JasonDim/ttsky26d-duth-opamp.
+- rev3 (`e01290a6…a774ff`) is the verified fallback, published on `main` (tag `rev3-fallback`).
+
+## Summary
+- **Physical.** Only the floating met4 logo is added (layer-by-layer XOR). DRC 0, LVS unique match, antenna 0, official precheck 17/17 (local and in GitHub Actions CI), fill-compatible, reproducible from the repository sources. The R9 rpm.1 Magic finding is an artefact of reading GDS without mask hints, identical in rev3.
+- **Netlist.** C-only extraction exactly equivalent. R+C extraction numerically equivalent: one VGND mesh element +0.59 %, max effective VGND ΔR 0.005 Ω. The logo couples only to VGND (66.3 fF).
+- **Electrical.** All 10 regression families are complete; every compared metric passes its threshold, and no metric is above the investigation threshold:
+  - nominal, 1 ms ramp (paths none/A/B), startup waveforms, PVT (60);
+  - DC point and startup (616 forced states, 121 supply sequences);
+  - R/C corners (57), load (72), resistor sensitivity (77), Monte Carlo (1000), envelope (308).
+- **Equivalence.** rev3 ↔ rev4C largest raw-waveform deviation 34 µV over all PVT corners; Monte Carlo paired max ΔVos 3.0 µV; σ(Vos) 4.405 mV in both.
+- **No new startup or stability failure.** The only anomalies are a known non-physical DC solution of the device models: nodes out of the rails, down to −10.8 V. It is reached only by unconditioned DC solves, identically in rev3 and rev4C, and never from any physical state.
+  - It affected 1 PVT settle deck, 2 of 1000 Monte Carlo seeds and 1 resistor-sensitivity condition.
+  - Each was re-evaluated from a physical power-up, and all are normal and identical in both revisions (§7.2 and the family rows).
 
 **Classification:**
 - **VERIFIED** — re-checked from primary output files on 2026-11-28.
@@ -12,7 +23,7 @@
 
 ## 1. What changed
 
-| | rev3 (fallback) | rev4C (candidate) |
+| | rev3 (fallback) | rev4C (production) |
 |---|---|---|
 | GDS SHA-256 | `e01290a60bfcc5db1736a61d5633ed8cefeb79e1888134c673ab9f6c47a774ff` | `6617a711d6c15f89465c7318455287252b473e17da93feed6b135e0d63b9d707` |
 | LEF SHA-256 | `e0ce8320d2ef2b3d8365c9bf8aa9210620b123827ee68269bf7073d53986e631` | `7722b74fe889283388bebb7018347cc9ec393973b4607a5b4095c5ae93175155` |
@@ -160,14 +171,43 @@ Working directories (engineering record):
 | nominal, C-only extraction | 3 | **COMPLETE** | identical ([`compare_rev3_conly_vs_C_conly.md`](../verification/logo_rev4C/regression/compare_rev3_conly_vs_C_conly.md)) |
 | 1 ms supply ramp, path none | 1 | **COMPLETE** | identical: IDD 197.04 µA, Vout 0.9000 V, net4 0.6683 V, t90 794.4 µs |
 | 1 ms supply ramp, paths A/B (`vslow_AB`) | 2 | **COMPLETE** | Both revisions start correctly on both paths, with 0 errors and 0 null values: IDD 197.037 µA, Vout 0.90001 V, net4 0.66831 V, identical. t90 794.447 / 794.440 µs (A / B); largest difference 0.1 ns ([`compare_rev3_vs_C_vslow_AB.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_vslow_AB.md)) |
-| pvt (5 corners × −40/27/85/125 °C × 1.62/1.8/1.98 V; 18 tests per corner) | 60 | **COMPLETE** (one metric not measured; explained) | 60/60 corners in both revisions, 0 simulator errors. **All 45 metrics PASS** the thresholds ([`compare_rev3_vs_C_pvt.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_pvt.md)).<br>Raw waveforms over all 60 corners: max absolute Δ 34 µV (Bode); relative ≤ 1.1 × 10⁻⁶ of range for all outputs except ICMR-dn (5.7 × 10⁻⁴, i.e. 15.5 µV) and the case below ([`raw_waveform_diff_after_pvt.md`](../verification/logo_rev4C/regression/raw_waveform_diff_after_pvt.md)).<br>**`settle_1pct_ns` is null at sf/27 °C/1.62 V in both revisions.** In that deck the ngspice DC solve (no `uic`) lands on the known alternative high-current equilibrium: IDD 2.66 mA, Vout 0.099 V (previously recorded for rev3 in `SUBMISSION_READINESS.md`), so no step response is measured.<br>Diagnostic ([`diag_settle_sf27_162/`](../verification/logo_rev4C/regression/diag_settle_sf27_162)): the same step after a physical 10 µs power-up from 0 V settles in 54.75 ns (1 %) / 68.25 ns (0.1 %) with 3.2 % overshoot, identical in rev3 and rev4C (max ΔVout 3 nV). It matches the core-level PVT for this corner (55.25 / 68.75 ns). The power-up tests of this corner (100 ns and 10 µs ramps) reach Vout 0.8100 V and IDD 187.4 µA. Whether the alternative equilibrium can persist in a transient is tested by the dcpoint family. |
-| dcpoint (DC solutions, forced initial conditions, supply sequences) | — | **INCOMPLETE (queued)** | — |
-| load (CL 0.5–20 pF × paths; isolation R; corner stability at the 500 Ω/5 pF bound) | 72 | **INCOMPLETE (queued)** | — |
-| rccorners (19 R/C corner combinations × 3 T/V) | 59 | **INCOMPLETE (queued)** | — |
-| res (R9/R5 ±30 %, alone and with adverse corners) | 77 | **INCOMPLETE (queued)** | — |
-| mc (tt_mm, N = 1000, same seeds for both revisions) | 1000 | **INCOMPLETE (queued)** | — |
+| pvt (5 corners × −40/27/85/125 °C × 1.62/1.8/1.98 V; 18 tests per corner) | 60 | **COMPLETE** (one metric not measured; explained) | 60/60 corners in both revisions, 0 simulator errors. **All 45 metrics PASS** the thresholds ([`compare_rev3_vs_C_pvt.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_pvt.md)).<br>Raw waveforms over all 60 corners: max absolute Δ 34 µV (Bode); relative ≤ 1.1 × 10⁻⁶ of range for all outputs except ICMR-dn (5.7 × 10⁻⁴, i.e. 15.5 µV) and the case below ([`raw_waveform_diff_after_pvt.md`](../verification/logo_rev4C/regression/raw_waveform_diff_after_pvt.md)).<br>**`settle_1pct_ns` is null at sf/27 °C/1.62 V in both revisions.** In that deck the ngspice DC solve (no `uic`) lands on the known alternative high-current equilibrium: IDD 2.66 mA, Vout 0.099 V (previously recorded for rev3 in `engineering_record/SUBMISSION_READINESS.md`), so no step response is measured.<br>Diagnostic ([`diag_settle_sf27_162/`](../verification/logo_rev4C/regression/diag_settle_sf27_162)): the same step after a physical 10 µs power-up from 0 V settles in 54.75 ns (1 %) / 68.25 ns (0.1 %) with 3.2 % overshoot, identical in rev3 and rev4C (max ΔVout 3 nV). It matches the core-level PVT for this corner (55.25 / 68.75 ns). The power-up tests of this corner (100 ns and 10 µs ramps) reach Vout 0.8100 V and IDD 187.4 µA. Whether the alternative equilibrium can persist in a transient is tested by the dcpoint family. |
+| dcpoint (11 conditions: normal operating point; DC solutions in follower/open-loop; 616 transients from forced initial states; 121 supply sequences) | 11 / 22 / 616 / 121 | **COMPLETE** | Both revisions: 0 errors. **616/616 forced-state transients and 121/121 supply sequences end at the normal bias.** IDD at the end 112.15–409.88 µA, against a normal range of 112.65–409.50 µA. 0 high-current DC solutions in the dcsol set.<br>rev3 ↔ rev4C max |Δ|: IDD 0.1 nA (3.8 × 10⁻⁷), peak transient IDD 1 nA, net4 0.1 µV ([`compare_rev3_vs_C_dcpoint.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_dcpoint.md)).<br>**Open point (identical in rev3 and rev4C; not a logo regression):** the alternative high-current DC solution found in the PVT settle deck at sf/27 °C/1.62 V (IDD 2.66 mA, Vout 0.099 V) was held for the full 12 µs of that transient. It is shown to be a **non-physical solution of the model equations, unreachable from any physical state** (§7.2). |
+| load (CL 0.5–20 pF × paths none/A/B, full tests; series isolation R 1/10/100 kΩ on paths A/B; corner stability ss/ff/sf/fs × −40/125 °C × 1.62/1.98 V × 0.5/5/20 pF at the 500 Ω/5 pF bound) | 18 + 6 + 48 = 72 | **COMPLETE** | 72/72 conditions in both revisions, 0 errors. **All 26 metrics PASS** ([`compare_rev3_vs_C_load.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_load.md)).<br>Null values (identical in both revisions) are exactly the tests these subsets do not request: operating point, slew and startup for the isolation-R and corner-stability subsets, and open-loop AC for the isolation-R subset. Checked per condition: 0 requested metrics missing.<br>Worst-case phase margin at the path bound over corners and loads: 27.86° (20 pF) … 55.51°, identical. This is consistent with the documented ≤ 2 pF unity-gain load recommendation. |
+| rccorners (19 PDK R/C corner combinations × 3 T/V points: 27 °C/1.8 V, −40 °C/1.98 V, 125 °C/1.62 V) | 57 | **COMPLETE** | 57/57 conditions in both revisions, 0 errors, 0 null values. **All 30 metrics PASS** ([`compare_rev3_vs_C_rccorners.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_rccorners.md)) |
+| res (R9 ±10/20/30 %, R5 ±30 % and combinations at tt; plus 64 adverse cases: ss/ff/sf/fs × R9/R5 ±30 % × −40/125 °C × 1.62/1.98 V) | 13 + 64 = 77 | **COMPLETE** (one condition re-evaluated, below) | 77/77 in both revisions. **All 37 metrics PASS** ([`compare_rev3_vs_C_res.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_res.md)). The ICMR/swing nulls (64) are the adverse subset, which does not request those tests (by design).<br>**sf, R9 +30 %, R5 +30 %, 125 °C, 1.62 V:** in both revisions the unconditioned DC solve converged to the non-physical high-current solution (IDD 2.68 mA), so `ac`/`clac` failed and the op-derived values are invalid. Its power-up tests (100 ns, 10 µs, 1 ms) all reach the normal state: IDD 183.8 µA, Vout 0.8100 V; settle 62.75 ns.<br>Re-evaluated with `.nodeset` from the physical power-up end state ([`diag_res_sf_r130_125_162/`](../verification/logo_rev4C/regression/diag_res_sf_r130_125_162)): IDD 183.81 µA, A0 68.53 dB, UGF 11.45 MHz, PM 64.73°, GM 24.2 dB, closed-loop BW 18.08 MHz. Identical in rev3 and rev4C, and consistent with the core-level campaign (68.49 dB, 11.41 MHz, 64.57°, 18.05 MHz). |
+| mc (tt_mm, N = 1000, same seeds for both revisions; follower at VCM 0.9 V) | 1000 | **COMPLETE** (after the artefact correction below) | **σ(Vos) = 4.405 mV in both revisions**; mean 0.009 mV, IDD 198.3 ± 19.8 µA, max |Vos| 13.99 mV. **Paired max |ΔVos| rev4C − rev3 = 3.0 µV.** Consistent with the core-level 4.45 mV.<br>**Correction applied and disclosed.** The harness takes each sample from an unconditioned DC solve. Seed 495 (both revisions) and seed 999 (rev3 only) converged to the non-physical high-current solution: IDD 3.9 mA, 84 nodes below −0.1 V, down to −10.8 V. This inflated the raw σ to 31.8 / 22.8 mV.<br>Those seeds were re-simulated after a physical power-up: 3.123 mV and 1.775 mV, identical in both revisions. Seed 999 cross-check: rev4C's DC solve landed on the physical solution, equal to the power-up value within 2 nV. No seed is excluded ([`diag_mc_outliers/`](../verification/logo_rev4C/regression/diag_mc_outliers)). |
 | waves (20 µs startup waveforms; paths none/B at tt 27 °C 1.8 V, ss −40 °C 1.62 V, ff 125 °C 1.98 V) | 6 | **COMPLETE** | Identical sample grids, 0 errors. Max \|ΔIDD\| 51 pA; max \|ΔVout\| 18 nV over the whole waveform ([`compare_waves_rev3_vs_C.md`](../verification/logo_rev4C/regression/compare_waves_rev3_vs_C.md)) |
-| envelope (load × path R/C grid, plus corners) | 308 | **INCOMPLETE (queued)** | — |
+| envelope (CL 0.5–20 pF × path none / A / generic R 150–500 Ω × C 1–5 pF; plus all corners × −40/125 °C × 1.62/1.98 V × 5 loads on path A and on the 500 Ω/5 pF bound) | 308 | **COMPLETE** | 308/308 in both revisions, 0 errors, 0 null values. **All 11 metrics PASS** ([`compare_rev3_vs_C_envelope.md`](../verification/logo_rev4C/regression/compare_rev3_vs_C_envelope.md)).<br>Worst phase margin at the 500 Ω/5 pF bound over 21 conditions each: 48.43° (2 pF), 41.89° (5 pF), 27.86° (20 pF), identical in both revisions and consistent with the published envelope. |
+
+### 7.2 The alternative high-current DC solution (identical in rev3 and rev4C)
+
+Evidence: [`regression/diag_settle_sf27_162/`](../verification/logo_rev4C/regression/diag_settle_sf27_162).
+
+**Where it appeared.**
+- In the PVT settle deck at sf/27 °C/1.62 V (follower, VIN = 0.76 V), the ngspice DC solve (no `uic`) converged to IDD 2.66 mA and Vout 0.0988 V.
+- In both revisions it gives the identical solution, to 5 digits.
+
+**Persistence.**
+- A 300 µs transient started from that solution stays there: Vout 0.0988 V and IDD 2.66 mA at 10, 50, 100 and 300 µs, in both revisions.
+- So it is an equilibrium of the simulated equations. The earlier engineering record called it "dynamically unstable". That wording is **not supported** by this test and is superseded here.
+
+**It is not a physical state.** In that solution:
+- **83 node voltages lie below −0.1 V**, although the supply is 0 … 1.62 V:
+  - R9 terminal −4.76 V;
+  - MS3 drain −3.78 V;
+  - VGND mesh nodes about −3.3 V;
+  - an internal resistor terminal −10.7 V;
+- one node lies at +5.97 V ([`out_of_rail_nodes.txt`](../verification/logo_rev4C/regression/diag_settle_sf27_162/out_of_rail_nodes.txt)).
+
+A circuit of MOSFETs, resistors and capacitors supplied between 0 and 1.62 V cannot hold DC node voltages outside the rails. Holding the extracted ground mesh at −3.3 V would also need currents many orders of magnitude above 2.66 mA. It is a spurious solution of the device models evaluated far outside their valid range.
+
+**It is not reachable from a physical state** (all identical in rev3 and rev4C):
+- 616/616 transients from forced initial states, with every node within the rails, return to the normal bias.
+- 121/121 supply sequences and all power-up tests (100 ns, 10 µs, 1 ms ramps; paths none/A/B) reach the normal bias.
+- At the same corner, the step response after a physical power-up is normal: 54.75 ns to 1 %.
+
+**Conclusion.** This is not a design defect and not a logo regression. It is a simulator artefact that only a DC solve without initial conditions can produce, which is why measurements must not start from an unconditioned DC solve at this corner. No action on the layout is required.
 
 ### 7.1 Simulation integrity checks (VERIFIED)
 
@@ -194,8 +234,8 @@ Working directories (engineering record):
 - No result from an affected process is used.
 
 ## 8. Limitations and open points
-- The electrical families in §7 marked INCOMPLETE are **not passed**. This report is updated as they finish.
-- The CI precheck uses a nix-built Magic; the local runs used Magic 8.3.685. This applies equally to rev3.
+- **Simulation harness:** samples taken from an unconditioned DC solve can land on the non-physical high-current solution (§7.2). Affected samples were identified by IDD > 1 mA or out-of-rail nodes, and re-evaluated from a physical power-up. Future campaigns should initialise operating points from a power-up transient or with `.nodeset`.
+- **Resolved 2026-11-28:** the official GitHub Actions precheck, with the CI's nix-built Magic, passes 17/17 with Magic DRC count 0 for both rev3 (`main`, run 46155693786) and rev4C (`rev4c-candidate`, run 46156231420). The GDS/LEF in the CI submission artifacts are byte-identical to the verified checksums.
 - Logo appearance after foundry fill and under the TT met5 power grid can only be judged on silicon.
 - Simulation results are not measurements.
 
@@ -205,9 +245,9 @@ Working directories (engineering record):
 |---|---|
 | No new physical verification violations | MET (§2, §5) |
 | Unique LVS match | MET |
-| Official local precheck 17/17 | MET |
-| No material electrical degradation | **PENDING** (nominal MET; corner families running) |
-| No new startup or stability failures | **PENDING** (dcpoint, vslow_AB, load, waves) |
-| Satisfactory regression evidence | **PENDING** |
-| Consistent documentation and manifests | in progress |
-| Owner's explicit final approval | **NOT GIVEN** |
+| Official local precheck 17/17 | MET (also in GitHub Actions CI, 17/17) |
+| No material electrical degradation | MET: all families complete, every metric within threshold, raw waveforms ≤ 34 µV apart (§7) |
+| No new startup or stability failures | MET: 616/616 forced-state, 121/121 supply-sequence and all power-up tests normal; stability at the path bound identical (§7, §7.2) |
+| Satisfactory regression evidence | MET: 10/10 families with completeness checks; artefacts disclosed and resolved |
+| Consistent documentation and manifests | MET at commit (MANIFEST and SOURCES_rev4C regenerated; links checked) |
+| Owner's explicit final approval | **GIVEN** (2026-11-29) |

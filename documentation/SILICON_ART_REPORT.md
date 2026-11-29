@@ -1,4 +1,4 @@
-# Silicon art: DUTh-FET logo, rev4_logo — selected variant C (release candidate)
+# Silicon art: DUTh-FET logo, rev4_logo — selected variant C (production, rev4C)
 
 **Revision history:**
 - **2026-11-28 (this version):**
@@ -8,8 +8,8 @@
 - **2026-11-26:** variants A (100 µm) and B (100 µm + inscription).
 
 **Status:**
-- rev4C is a **release candidate**, staged in `/foss/designs/duth-sky130-opamp-tinytapeout_rev4C_staging`.
-- **rev3 remains the verified fallback.** Promotion needs the electrical regression to finish and the owner's explicit approval.
+- rev4C is the **production revision** (approved 2026-11-29).
+- **rev3 remains the verified fallback.**
 - Nothing in `tt_submission/` or in the rev3 repository `/foss/designs/duth-sky130-opamp-tinytapeout` was modified.
 - Nothing was committed, pushed, published, purchased or submitted.
 

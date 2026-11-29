@@ -13,7 +13,7 @@ This repository holds a two-stage Miller-compensated CMOS operational amplifier,
 - **No changes to the design:** device dimensions, connectivity and compensation are exactly as in the schematic.
 
 > **Status: simulated and verified, not yet fabricated.**
-> - **Layout revision: rev4C, release candidate, pending owner approval** <!-- REV_STATUS -->. rev4C is the frozen rev3 circuit plus a floating met4 logo. rev3 remains the verified fallback. The rev3-vs-rev4C regression is in [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md).
+> - **Layout revision: rev4C, production (approved 2026-11-29)** <!-- REV_STATUS -->. rev4C is the frozen rev3 circuit plus a floating met4 logo. rev3 remains the verified fallback. The rev3-vs-rev4C regression is in [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md).
 > - Every performance figure below comes from ngspice simulation with the shuttle PDK (sky130A `0536d02d`).
 > - The post-layout figures use the extracted R+C netlist of the final layout.
 > - No silicon measurements exist yet. A table for measured results is reserved in [Hardware testing](#hardware-testing).
@@ -26,9 +26,11 @@ This repository holds a two-stage Miller-compensated CMOS operational amplifier,
 | Core size | 95.58 × 42.00 µm (11 % of the tile) |
 | Supply | VDPWR = 1.8 V (VAPWR not used) |
 | Analog pins | 3: `ua[0]` VinP, `ua[1]` VinN, `ua[2]` Vout |
-| Submission layout | **rev4C (release candidate, pending owner approval)** = frozen rev3 circuit + floating met4 DUTh-FET logo: GDS SHA-256 `6617a711…b9d707`, LEF `7722b74f…175155` (see [`scripts/production.sha256`](scripts/production.sha256)) |
+| Production layout | **rev4C (approved 2026-11-29)** = frozen rev3 circuit + floating met4 DUTh-FET logo: GDS SHA-256 `6617a711…b9d707`, LEF `7722b74f…175155` (see [`scripts/production.sha256`](scripts/production.sha256)) |
 | Fallback layout | rev3 (frozen, fully verified): GDS `e01290a6…a774ff`, LEF `e0ce8320…6e631`; identical circuit without the logo |
 | Silicon art | DUTh-FET logo, 87.6 × 87.6 µm, met4 only, electrically floating (see [Silicon art](#silicon-art)) |
+
+**Official Tiny Tapeout submission:** the fabrication submission (TTSKY26d) is the separate repository **[JasonDim/ttsky26d-duth-opamp](https://github.com/JasonDim/ttsky26d-duth-opamp)**, generated from the official `ttsky-analog-template`. It carries the same rev4C GDS and LEF. This repository is the complete research and engineering reference.
 
 **Documents:**
 - Datasheet: [`documentation/datasheet_local_build.pdf`](documentation/datasheet_local_build.pdf) (built by `tt_tool.py`; the `docs` workflow builds the same PDF as an artifact).
@@ -239,9 +241,9 @@ These are recommendations derived from simulation; the parts have not been measu
 | LVS core and wrapper vs the Xschem-derived reference (Netgen) | Circuits match uniquely; no property errors | [`verification/lvs/`](verification/lvs) |
 | LVS of the GDS read back from the production file | match uniquely | [`verification/lvs/gds_roundtrip/`](verification/lvs/gds_roundtrip) |
 | Antenna (Magic `antennacheck`, sky130A rules) | 0 violations | [`verification/antenna/`](verification/antenna) |
-| Official Tiny Tapeout precheck (local; tt-support-tools as used by `tt-gds-action@ttsky26d`) | 17 / 17 PASS (rev4C candidate; also rev3) | [`verification/precheck/`](verification/precheck) |
+| Official Tiny Tapeout precheck (local; tt-support-tools as used by `tt-gds-action@ttsky26d`) | 17 / 17 PASS (rev4C production; also rev3) | [`verification/precheck/`](verification/precheck) |
 | Logo regression vs rev3: XOR, DRC, LVS, devices, LEF, fill, antenna, extracted-netlist equivalence | Only the logo added; no new violations. C-only netlist exactly equivalent. R+C netlist numerically equivalent (max effective VGND ΔR 0.005 Ω). | [`verification/logo_rev4C/`](verification/logo_rev4C), [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md) |
-| Electrical regression rev3 vs rev4C (full-wrapper R+C) | nominal identical; corner families: see the report §7 <!-- REGRESSION_STATUS --> | [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md) |
+| Electrical regression rev3 vs rev4C (full-wrapper R+C) | complete: nominal, PVT, R/C corners, resistor sensitivity, load, envelope, DC point/startup, 1 ms ramps, waveforms, Monte Carlo N = 1000; every metric within threshold; σ(Vos) 4.405 mV in both <!-- REGRESSION_STATUS --> | [`documentation/LOGO_REGRESSION_REPORT.md`](documentation/LOGO_REGRESSION_REPORT.md) |
 | Official precheck in GitHub Actions | see the `gds` workflow badge at the top <!-- CI_PRECHECK --> | [Actions](https://github.com/JasonDim/duth-sky130-opamp-tinytapeout/actions) |
 | Manufacturing density / fill | Fill is inserted by the TT chip-level flow; no project action needed | [`verification/density/MANUFACTURING_DENSITY_AUDIT.md`](verification/density/MANUFACTURING_DENSITY_AUDIT.md) |
 | Reproducibility: rev4C layout rebuilt from this repository (core, wrapper, logo from the PNG) | XOR vs the submission GDS identical on 26 layers; rebuilt LEF byte-identical; core and wrapper LVS match | [`scripts/reproduce_layout.sh`](scripts/reproduce_layout.sh), [`verification/logo_rev4C/reproduce/`](verification/logo_rev4C/reproduce) |
@@ -278,7 +280,7 @@ These are recommendations derived from simulation; the parts have not been measu
 ## Repository structure
 ```
 info.yaml, src/project.v, docs/info.md   Tiny Tapeout metadata, Verilog black box, datasheet source
-gds/, lef/                               rev4C submission layout (byte-identical to the precheck-verified candidate files)
+gds/, lef/                               rev4C production layout (byte-identical to the precheck-verified files)
 .github/workflows/                       official template workflows (tt-gds-action @ttsky26d)
 design/xschem/reference_995c706/         authoritative course schematics and symbols (commit 995c706)
 design/xschem/netlists/                  independent Xschem netlists, LVS reference and its derivation script

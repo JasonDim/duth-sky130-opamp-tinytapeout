@@ -1,0 +1,6 @@
+rev3: 3299 node voltages; min -10.689 V, max 5.972 V; below -0.1 V: 83; above 1.72 V: 1
+   lowest: [('xdut.xd.x7.t1', -10.689), ('xr9.r1', -4.755), ('xms3.d', -3.779), ('xdut.xd.vgnd.t10', -3.326), ('xdut.xd.vgnd.t7', -3.3), ('xdut.xd.vgnd.t9', -3.235)]
+   highest: [('xdut.xd.x7.t2', 5.972), ('vdd', 1.62), ('xms2.g', 1.087), ('xm4.g', 1.057)]
+C: 3299 node voltages; min -10.689 V, max 5.972 V; below -0.1 V: 83; above 1.72 V: 1
+   lowest: [('xdut.xd.x7.t1', -10.689), ('xr9.r1', -4.755), ('xms3.d', -3.779), ('xdut.xd.vgnd.t7', -3.326), ('xdut.xd.vgnd.t4', -3.3), ('xdut.xd.vgnd.t6', -3.235)]
+   highest: [('xdut.xd.x7.t2', 5.972), ('vdd', 1.62), ('xms2.g', 1.087), ('xm4.g', 1.057)]

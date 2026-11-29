@@ -1,0 +1,4 @@
+rev3 495 {'op_vos': -0.706444, 'op_idd': 0.003940261, 'op_min_node': -10.8174, 'op_max_node': 5.859009, 'op_nodes_below_m0p1': 84, 'ramp_vos': 0.00312324, 'ramp_idd': 0.000212057}
+C 495 {'op_vos': -0.706443, 'op_idd': 0.003940254, 'op_min_node': -10.8174, 'op_max_node': 5.859003, 'op_nodes_below_m0p1': 84, 'ramp_vos': 0.00312324, 'ramp_idd': 0.000212057}
+rev3 999 {'op_vos': -0.70459, 'op_idd': 0.003924364, 'op_min_node': -10.2321, 'op_max_node': 6.459261, 'op_nodes_below_m0p1': 84, 'ramp_vos': 0.00177492, 'ramp_idd': 0.000170361}
+C 999 {'op_vos': 0.001774918, 'op_idd': 0.0001703606, 'op_min_node': 0.0, 'op_max_node': 1.8, 'op_nodes_below_m0p1': 0, 'ramp_vos': 0.00177492, 'ramp_idd': 0.000170361}
