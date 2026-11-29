@@ -23,7 +23,7 @@ Files: 140 (122 added, 18 changed).
 | `design/xschem/netlists/NOTICE.md` | added | written or updated for the rev4C repository | `8a1003824ee3666c…` |
 | `design/xschem/reference_995c706/NOTICE.md` | added | written or updated for the rev4C repository | `c37dadfafea82a66…` |
 | `docs/info.md` | changed | written or updated for the rev4C repository | `9fb1e11f6b9d29a1…` |
-| `documentation/LOGO_REGRESSION_REPORT.md` | added | written for rev4C (master copy in `opamp_research/documentation/`) | `7ce8451013ff43d7…` |
+| `documentation/LOGO_REGRESSION_REPORT.md` | added | written for rev4C (master copy in `opamp_research/documentation/`) | `124fd948b72046a6…` |
 | `documentation/PORTABILITY_CHANGES.md` | changed | written or updated for the rev4C repository | `ac62a83c9d3b0c4a…` |
 | `documentation/SILICON_ART_REPORT.md` | added | written for rev4C (master copy in `opamp_research/documentation/`) | `4d377956ff75587c…` |
 | `documentation/SOURCES.md` | changed | written or updated for the rev4C repository | `82f78d8fc77b66c3…` |

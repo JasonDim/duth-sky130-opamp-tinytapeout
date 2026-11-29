@@ -235,7 +235,9 @@ A circuit of MOSFETs, resistors and capacitors supplied between 0 and 1.62 V can
 
 ## 8. Limitations and open points
 - **Simulation harness:** samples taken from an unconditioned DC solve can land on the non-physical high-current solution (§7.2). Affected samples were identified by IDD > 1 mA or out-of-rail nodes, and re-evaluated from a physical power-up. Future campaigns should initialise operating points from a power-up transient or with `.nodeset`.
-- **Resolved 2026-11-28:** the official GitHub Actions precheck, with the CI's nix-built Magic, passes 17/17 with Magic DRC count 0 for both rev3 (`main`, run 46155693786) and rev4C (`rev4c-candidate`, run 46156231420). The GDS/LEF in the CI submission artifacts are byte-identical to the verified checksums.
+- **Resolved 2026-11-28; re-verified 2026-11-29:** the official GitHub Actions precheck, with the CI's nix-built Magic, passes 17/17 with Magic DRC count 0 for rev3 (tag `rev3-fallback`, commit `00a86ac`, [run 46299663266](https://github.com/JasonDim/duth-sky130-opamp-tinytapeout/actions/runs/46299663266)) and for rev4C (`main` / tag `rev4C-production`, commit `68c821b`, [run 46299663332](https://github.com/JasonDim/duth-sky130-opamp-tinytapeout/actions/runs/46299663332)). The GDS/LEF in the CI submission artifacts are byte-identical to the verified checksums.
+  - The first CI runs (46155693786 for rev3, 46156231420 and 46297679000 for rev4C, also 17/17) ran on the commit hashes from before the 2026-11-29 history rewrite. That rewrite removed automated co-author trailers from the commit messages only; the file trees are identical.
+  - The official fabrication submission was verified independently in https://github.com/JasonDim/ttsky26d-duth-opamp ([run 46294997424](https://github.com/JasonDim/ttsky26d-duth-opamp/actions/runs/46294997424), 17/17).
 - Logo appearance after foundry fill and under the TT met5 power grid can only be judged on silicon.
 - Simulation results are not measurements.
 
